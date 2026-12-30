@@ -2,6 +2,8 @@
 
 # KiBEE for Windows
 
+**K**eeps **I**deas and **B**uilds **E**ffortlessly **E**volving
+
 A panda that lives on your Windows desktop. Say what you need, and KiBEE does it on your PC.
 
 ```powershell
