@@ -2,7 +2,7 @@
 # It downloads the setup file from GitHub, checks it, and opens it. Nothing else.
 & {
   $ErrorActionPreference = 'Stop'
-  $site = 'https://heykibee.github.io'
+  $list = 'https://raw.githubusercontent.com/heykibee/heykibee.github.io/main/latest.json'
   $dir = $null
   try {
     if ($env:OS -ne 'Windows_NT' -or -not [Environment]::Is64BitOperatingSystem) { throw 'KiBEE needs 64-bit Windows.' }
@@ -11,7 +11,7 @@
     Write-Host ''
     Write-Host '  KiBEE' -ForegroundColor Yellow
     Write-Host '  Looking for the newest version...'
-    $new = Invoke-RestMethod "$site/latest.json" -UseBasicParsing
+    $new = Invoke-RestMethod $list -UseBasicParsing
     if ($new.url -notmatch '^https://github\.com/heykibee/[\w.-]+/releases/download/[\w.-]+/KiBEE-Setup-[\d.]+\.exe$' -or $new.sha256 -notmatch '^[0-9a-fA-F]{64}$') { throw 'The version list looks wrong, so nothing was downloaded.' }
     $had = Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction SilentlyContinue |
       Where-Object { $_.DisplayName -like 'KiBEE*' } | Select-Object -First 1
