@@ -25,10 +25,8 @@ h1 { font-size: clamp(42px, 6vw, 72px); line-height: 1.02; font-weight: 600; let
 .name { margin-top: 14px; font-size: 16px; color: var(--soft); }
 .name b { font-weight: 700; color: var(--ink); }
 .get { margin-top: 32px; max-width: 500px; }
-.line { display: flex; align-items: center; gap: 8px; padding: 7px 7px 7px 18px; border-radius: 15px; background: var(--ink); color: var(--paper); }
-.line code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font: 400 14.5px/1.6 "Cascadia Mono", Consolas, monospace; scrollbar-width: none; }
-.line button { flex: none; min-width: 84px; padding: 10px 16px; border-radius: 10px; background: var(--honey); color: var(--ink); font-weight: 600; font-size: 15px; transition: transform 140ms var(--out); }
-.line button:active, .say button:active { transform: scale(.97); }
+.get .soon { margin: 0; color: var(--ink); font-weight: 600; font-size: 24px; }
+.say button:active { transform: scale(.97); }
 .get p { margin-top: 12px; font-size: 15px; color: var(--soft); }
 
 .stage { display: grid; justify-items: center; }
@@ -64,8 +62,8 @@ footer { padding: 22px 0 40px; border-top: 1.5px solid var(--line); font-size: 1
       <p class="lead">A panda that lives on your Windows desktop, listens for its name and gets things done.</p>
       <p class="name"><b>K</b>eeps <b>I</b>deas and <b>B</b>uilds <b>E</b>ffortlessly <b>E</b>volving</p>
       <div class="get">
-        <div class="line"><code id="cmd">irm https://heykibee.github.io/install | iex</code><button type="button" id="copy">Copy</button></div>
-        <p id="how">Paste it into PowerShell and press Enter. Or <a href="https://github.com/heykibee/heykibee.github.io/releases/download/v1.1.2/KiBEE-Setup-1.1.2.exe">download the setup file</a> (189 MB).</p>
+        <p class="soon">In beta, coming soon</p>
+        <p>KiBEE is still being tested, so it isn't out for everyone yet.</p>
       </div>
     </div>
     <div class="stage">
@@ -89,21 +87,19 @@ footer { padding: 22px 0 40px; border-top: 1.5px solid var(--line); font-size: 1
       </ul>
     </div>
     <div>
-      <h2>Before you install</h2>
+      <h2>Good to know</h2>
       <dl>
-        <dt>This is a beta</dt>
-        <dd>Built and tested on Windows 11. It needs about 1 GB of space and fetches 204 MB of speech files on the first start. Some things will still go wrong.</dd>
+        <dt>Made for Windows 11</dt>
+        <dd>It needs about 1 GB of space. It's still being tested, so some things go wrong.</dd>
         <dt>Bring your own AI key</dt>
         <dd>Gemini is free to start. ChatGPT, Grok, NVIDIA and others work too. The key is kept on your PC.</dd>
         <dt>What leaves your PC</dt>
         <dd>What you ask, and what KiBEE needs to answer it, goes to the AI company you pick. Your voice is turned into words on your PC, except in live calls with Gemini.</dd>
-        <dt>Windows may warn you</dt>
-        <dd>KiBEE isn't signed yet, so Windows can show a warning or block it. You can <a href="https://github.com/heykibee/heykibee.github.io/blob/main/install">read the install script</a> before you run it.</dd>
       </dl>
     </div>
   </section>
 </main>
-<footer>KiBEE 1.1.2 for Windows</footer>
+<footer>KiBEE for Windows, in beta</footer>
 <script>
 const LINES = [
   ["Remind me tomorrow at 5 to call the bank", "Got it. I'll remind you tomorrow at 5:00 PM: call the bank.", "cheer"],
@@ -127,11 +123,6 @@ for (const [ask, answer, move] of LINES) {
   $("say").append(b);
 }
 if (!still) addEventListener("load", () => { for (const m of ["idle", "cheer", "listen", "work", "dance"]) new Image().src = `img/${m}.webp`; });
-$("copy").onclick = async () => {
-  try { await navigator.clipboard.writeText($("cmd").textContent); $("copy").textContent = "Copied"; }
-  catch { getSelection().selectAllChildren($("cmd")); $("copy").textContent = "Press Ctrl+C"; }
-  setTimeout(() => { $("copy").textContent = "Copy"; }, 2000);
-};
 </script>
 </body>
 </html>
