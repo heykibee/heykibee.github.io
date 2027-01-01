@@ -212,6 +212,46 @@ h3 { font-size: 32px; line-height: 1.15; letter-spacing: -.015em; }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 24px 0 44px; border-top: 1.5px solid var(--line); font-size: 16px; color: var(--soft); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
+/* Try it right here: a small desktop, KiBEE at your arrow, and an arrow that can move by itself */
+.try { padding: 24px 0 96px; }
+.try h2 + p { margin-top: 12px; max-width: 58ch; color: var(--soft); }
+.try .both { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 36px; margin-top: 32px; align-items: start; }
+.tries { display: grid; justify-items: start; gap: 10px; }
+.tries button { padding: 12px 18px; border-radius: 16px 16px 16px 5px; background: var(--sand); text-align: left; font-weight: 500; line-height: 1.35; transition: transform 140ms var(--out), background-color 160ms ease; }
+.tries button[aria-current] { background: var(--honey); }
+.tries button:active { transform: scale(.97); }
+.tries .door { border-radius: 14px; margin-top: 14px; background: var(--ink); color: var(--paper); font-size: 16px; font-weight: 600; }
+.try .small { margin-top: 18px; }
+.desk { position: relative; display: grid; grid-template-columns: 1fr 1.1fr; grid-template-rows: auto 1fr; gap: 18px; min-height: 500px; padding: 24px; overflow: hidden; border-radius: 22px; background: #5d9a72 url(img/hills.webp) center / cover; isolation: isolate; }
+.pane { align-self: start; border-radius: 14px; background: var(--paper); box-shadow: 0 6px 22px rgb(20 40 30 / .22); overflow: hidden; }
+.pane > b { display: block; padding: 10px 16px; border-bottom: 1.5px solid var(--line); font-size: 15px; font-weight: 600; }
+.pane > div { padding: 12px 16px 16px; }
+.pane label { display: block; font-size: 15px; font-weight: 500; } .pane label + label { margin-top: 10px; }
+.pane :is(input, textarea) { display: block; width: 100%; margin-top: 5px; padding: 9px 11px; border: 1.5px solid #8d8797; border-radius: 9px; background: #fff; color: inherit; font: 400 16px/1.45 Rubik, "Segoe UI", sans-serif; resize: none; }
+.pane [data-lit] { border-color: var(--sky); box-shadow: 0 0 0 3px rgb(31 120 214 / .2); }
+.term { position: relative; align-self: end; background: #17161c; color: #e9e6f0; cursor: crosshair; touch-action: pan-y; user-select: none; }
+.term > b { border-color: #35323f; } .term code { display: block; font: 400 15px/1.55 Consolas, ui-monospace, monospace; overflow-wrap: anywhere; } .term code + code { color: #ff9d8f; }
+.scan { position: absolute; z-index: 2; border: 2.5px solid var(--honey); border-radius: 8px; background: rgb(255 191 43 / .14); pointer-events: none; }
+.ghost { position: absolute; left: 0; top: 0; z-index: 9; width: 30px; height: 30px; pointer-events: none; opacity: 0; transition: opacity 180ms ease; filter: drop-shadow(0 2px 4px rgb(0 0 0 / .35)); }
+.ghost.on { opacity: 1; }
+.ghost i { position: absolute; left: -15px; top: -15px; width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--honey); opacity: 0; }
+.ghost.tap i { animation: tap 380ms var(--out); } .ghost svg { transition: transform 120ms var(--out); } .ghost.tap svg { transform: scale(.86); }
+@keyframes tap { 0% { opacity: 1; transform: scale(.4); } 100% { opacity: 0; transform: scale(1.3); } }
+/* KiBEE itself: one picture of many on a sheet */
+.pal { position: absolute; left: 0; top: 0; z-index: 8; width: 0; height: 0; pointer-events: none; will-change: transform; }
+.pal.out { position: fixed; z-index: 40; }
+.pal > span { position: absolute; left: -51px; top: -92px; width: 102px; height: 100px; background-size: 1100% 300%; }
+.pal.left > span { transform: scaleX(-1); }
+.pal p { position: absolute; left: 0; bottom: 92px; display: flex; align-items: center; gap: 10px; width: max-content; max-width: 250px; padding: 10px 14px; border-radius: 16px; background: var(--paper); color: var(--ink); box-shadow: 0 0 0 1.5px var(--line), 0 6px 20px rgb(20 30 30 / .18); font-size: 16px; line-height: 1.35; transform: translateX(-50%) translateX(var(--nudge, 0px)); transition: opacity 160ms var(--out), scale 160ms var(--out); transform-origin: 50% 100%; }
+.pal p:not(.on) { opacity: 0; scale: .95; visibility: hidden; transition: opacity 120ms ease, scale 120ms ease, visibility 0s 120ms; }
+.pal p button { flex: none; padding: 7px 14px; border-radius: 10px; background: var(--honey); font-weight: 600; pointer-events: auto; } .pal p button[hidden] { display: none; }
+.gohome { position: fixed; right: 18px; bottom: 18px; z-index: 39; padding: 10px 16px; border-radius: 14px; background: var(--ink); color: var(--paper); font-size: 15px; font-weight: 500; box-shadow: 0 6px 20px rgb(20 20 30 / .25); } .gohome[hidden] { display: none; }
+.tries .door[hidden] { display: none; }
+@media (max-width: 860px) {
+  .try { padding: 8px 0 64px; } .try .both { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 24px; }
+  .tries { display: flex; flex-wrap: wrap; } .tries .door { margin-top: 0; }
+}
+@media (max-width: 600px) { .desk { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 12px; padding: 14px 14px 122px; } .tries button { font-size: 16px; padding: 10px 14px; } .pane > div { padding: 10px 14px 12px; } .pal p { max-width: 220px; } }
 @media (hover: hover) and (pointer: fine) {
   .bar nav a:hover, .say a:hover, .hold:hover, .jump a:not([aria-current]):hover { background: #ece3cf; }
 }
@@ -236,6 +276,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   .ways { margin-top: 48px; }
   footer { padding-bottom: 32px; }
 }
+@media (max-width: 720px) { .bar nav a:nth-last-child(-n+2) { display: none; } }
 @media (max-width: 600px) {
   /* A row to swipe, or the page would never end */
   .loops, .n2 .loops, .n3 .loops, .n4 .loops, .n6 .loops, .live #your-pc .loops { display: flex; gap: 14px; margin-inline: -20px; padding: 4px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; }
@@ -247,9 +288,9 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   .games .all { display: flex; gap: 14px; margin: 26px -20px 0; padding: 4px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; }
   .games .all .loops { display: contents; } .games .all figure { flex: 0 0 min(84%, 400px); scroll-snap-align: start; justify-content: flex-start; }
   .faces { gap: 8px; } .faces button { border-radius: 10px; } .faces button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--c), 0 0 0 4px #fff; }
-  .bar nav a:nth-last-child(-n+2) { display: none; }
+  .bar nav a:nth-last-child(-n+3) { display: none; }
 }
-@media (max-width: 480px) { dialog { padding: 24px 20px 20px; } .two { grid-template-columns: 1fr; } .doors .door { flex: 1 1 auto; }  .bar nav a:nth-last-child(-n+3) { display: none; } .bar nav { font-size: 15px; } .bar nav a { padding: 8px; } .bar nav { margin-right: -8px; } }
+@media (max-width: 480px) { dialog { padding: 24px 20px 20px; } .two { grid-template-columns: 1fr; } .doors .door { flex: 1 1 auto; }  .bar nav a:nth-last-child(-n+4) { display: none; } .bar nav { font-size: 15px; } .bar nav a { padding: 8px; } .bar nav { margin-right: -8px; } }
 @media (max-width: 370px) { .bar .me span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .rule { font-size: 21px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } .scene *, .scene *::before { animation: none !important; } .sheet i::before { background: var(--sky); } }
 </style>
@@ -258,7 +299,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
 <a class="skip" href="#features">Skip to what it can do</a>
 <header class="bar in">
   <a class="me" href="#"><img src="img/icon.png" width="32" height="32" alt=""><span>KiBEE</span></a>
-  <nav aria-label="On this page"><a href="#claude-sessions">Claude</a><a href="#games">Games</a><a href="#outfits">Outfits</a><a href="#features">Features</a><a href="#skills">Skills</a><a href="#asks-first">Permissions</a></nav>
+  <nav aria-label="On this page"><a href="#try">Try it</a><a href="#claude-sessions">Claude</a><a href="#games">Games</a><a href="#outfits">Outfits</a><a href="#features">Features</a><a href="#skills">Skills</a><a href="#asks-first">Permissions</a></nav>
 </header>
 <main>
   <section class="top in">
@@ -276,6 +317,33 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
       <img id="him" src="img/hello-still.webp" width="442" height="499" fetchpriority="high" alt="KiBEE, a fluffy panda in a blue hoodie, standing on a patch of grass">
       <div class="say"><a href="#who">Who needs me in my sessions?</a><a href="#claude">Let me talk to Claude</a><a href="#notes">Take meeting notes</a><a href="#follow">Follow my cursor</a></div>
     </div>
+  </section>
+
+  <section class="try in" id="try">
+    <h2>Try it right here</h2>
+    <p>KiBEE follows your mouse, here and all over this page. Rest on a box below and it offers to help, or press one of these and watch the cursor do it by itself.</p>
+    <div class="both">
+      <div>
+        <div class="tries" role="group" aria-label="Things to try">
+          <button type="button" data-try="fill">Fill in my name and email</button>
+          <button type="button" data-try="polite">Make this message polite</button>
+          <button type="button" data-try="error">What does this error mean?</button>
+          <button type="button" data-try="dress">Wear something else</button>
+          <button type="button" class="door" id="auto">Show me all of it</button>
+          <button type="button" class="door" id="follows" hidden>Follow my cursor</button>
+        </div>
+        <p class="small">A small demo with fixed answers. What you type here stays on this page.</p>
+      </div>
+      <div class="desk" id="desk">
+        <div class="pane" data-help="fill"><b>Robotics club</b><div><label>Name <input id="t-name" autocomplete="off" maxlength="60"></label><label>Email <input id="t-mail" autocomplete="off" maxlength="80"></label></div></div>
+        <div class="pane" data-help="polite"><b>Message to the lab</b><div><textarea id="t-msg" rows="4" aria-label="Message" maxlength="300">send me the arduino code fast i need it today</textarea></div></div>
+        <div class="pane term" data-help="error" id="t-term"><b>Terminal</b><div><code>&gt; python read_sensor.py</code><code>SerialException: could not open port 'COM3': Access is denied.</code></div></div>
+        <div class="ghost" id="ghost" aria-hidden="true"><i></i><svg width="30" height="30" viewBox="0 0 24 24"><path d="M4 2.5v17l4.6-4.3 2.9 6.5 3-1.4-2.9-6.3h6.2z" fill="#fff" stroke="#17161c" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        <div class="pal" id="pal"><span aria-hidden="true"></span><p id="pal-say"><span></span><button type="button" hidden>Yes</button></p></div>
+      </div>
+    </div>
+    <p class="trap" role="status" id="heard"></p>
+    <button type="button" class="gohome" id="gohome" hidden>Go home, KiBEE</button>
   </section>
 
   <section class="claude" id="claude-sessions">
@@ -536,6 +604,172 @@ const rule = () => {
 $("when").onchange = $("do").onchange = rule; rule();
 
 if (!calm.matches) addEventListener("load", () => { const next = new Image(); next.onload = () => { $("him").src = next.src; }; next.src = "img/hello.webp"; });
+/* KiBEE at the arrow: yours, or the one that moves by itself. Everything here is worked out on the page. */
+(() => {
+  const desk = $("desk"), pal = $("pal"), pic = pal.firstElementChild, box = $("pal-say"), words = box.firstElementChild, yes = box.lastElementChild, ghost = $("ghost"), term = $("t-term");
+  const mouse = matchMedia("(hover: hover) and (pointer: fine)"), ROUGH = $("t-msg").value, START = { x: .86, y: .93 };
+  const LINES = { fill: "Shall I fill in your name and email?", polite: "Shall I make this polite?" };
+  const DRESS = ["cyber", "raincoat", "pirate", "party", "armour", "winter", "mage", "hoodie"];
+  const keep = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
+  let wears = "", x = 0, y = 0, left = false, walking = false, pose = "idle", frame = 0, seen = false, raf = 0, last = 0;
+  let at = null, out = false, roam = false, offer = "", turn = 0, auto = false, tried = false, rest = 0, hush = 0, hold = false;
+  const done = new Set(), sheets = {};
+
+  const load = (w) => sheets[w] ??= new Promise((ok, no) => { const i = new Image(); i.onload = ok; i.onerror = no; i.src = `img/pal/${w}.webp`; });
+  const dress = (w) => load(w).then(() => { wears = w; pic.style.backgroundImage = `url(img/pal/${w}.webp)`; }).catch(() => {});
+  const home = () => ({ x: desk.clientWidth * (innerWidth < 601 ? .5 : START.x), y: desk.clientHeight - 22 });
+  /** In the desktop he stands on its floor; on the page he is fixed to the window. */
+  function move(to) {
+    if (to === out) return;
+    const r = desk.getBoundingClientRect(); x += to ? r.left : -r.left; y += to ? r.top : -r.top;
+    out = to; pal.classList.toggle("out", to); (to ? document.body : desk).append(pal);
+  }
+  function say(text, ask = "", ms = 0) {
+    clearTimeout(hush); offer = ask; yes.hidden = !ask; words.textContent = text; box.classList.toggle("on", !!text);
+    if (text) { $("heard").textContent = "KiBEE: " + text; if (ms) hush = setTimeout(() => say(""), ms); }
+    fit(); wake();
+  }
+  /** The bubble stays inside. */
+  function fit() {
+    const half = box.offsetWidth / 2 + 10, wide = out ? innerWidth : desk.clientWidth;
+    box.style.setProperty("--nudge", Math.round(Math.max(half, Math.min(wide - half, x)) - x) + "px");
+  }
+  const busy = () => document.querySelector("dialog[open]");
+  function where() {
+    const r = desk.getBoundingClientRect(), o = out ? r : { left: 0, top: 0 };
+    if (hold) return { x, y };
+    if (auto) return { x: o.left + gx + 48, y: o.top + gy + 84 };
+    if (offer) return { x, y }; // he waits for the answer
+    if (at && (roam || inside(at, r))) return { x: Math.max(at.x + 48, at.beside || 0) - (out ? 0 : r.left), y: Math.max(at.y + 84, at.below || 0) - (out ? 0 : r.top) };
+    const h = home(); return { x: h.x + o.left, y: h.y + o.top };
+  }
+  const inside = (p, r) => p.x > r.left && p.x < r.right && p.y > r.top && p.y < r.bottom;
+  const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  function step(now) {
+    raf = 0; const dt = Math.min(.05, (now - last) / 1000); last = now;
+    const t = where(), W = out ? innerWidth : desk.clientWidth, H = out ? innerHeight : desk.clientHeight;
+    t.x = Math.max(48, Math.min(W - 48, t.x)); t.y = Math.max(100, Math.min(H - 10, t.y));
+    const dx = t.x - x, dy = t.y - y, far = Math.hypot(dx, dy);
+    if (calm.matches) { x = t.x; y = t.y; walking = false; }
+    else {
+      if (far > (walking ? 6 : 34)) walking = true; else walking = false;
+      if (walking) { const v = Math.min(far * 5 + 60, 1100) * dt, k = Math.min(1, v / far); x += dx * k; y += dy * k; if (Math.abs(dx) > 8) left = dx < 0; frame += dt * Math.min(54, 20 + far * .12); }
+      else frame += dt * (pose === "cheer" ? 15 : 8);
+    }
+    // Sheet: 16 walking, 8 standing there and back, 9 cheering
+    const n = walking ? Math.floor(frame) % 16 : pose === "cheer" ? 24 + Math.floor(frame) % 9 : 16 + (calm.matches ? 0 : 7 - Math.abs(7 - Math.floor(frame) % 14));
+    pic.style.backgroundPosition = `${(n % 11) * 10}% ${Math.floor(n / 11) * 50}%`;
+    pal.classList.toggle("left", walking && left); pal.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+    if (walking && box.classList.contains("on")) fit();
+    if ((seen || out) && !document.hidden && !(calm.matches)) raf = requestAnimationFrame(step);
+  }
+  const cheer = (text, ms = 2600) => { pose = "cheer"; frame = 0; say(text, "", ms); setTimeout(() => { pose = "idle"; }, 1500); };
+
+  // The arrow that moves by itself
+  let gx = 0, gy = 0;
+  const STOP = Symbol(), wait = (ms, me) => new Promise((ok, no) => setTimeout(() => me === turn ? ok() : no(STOP), calm.matches ? Math.min(ms, 500) : ms));
+  const place = () => { ghost.style.transform = `translate(${gx.toFixed(1)}px, ${gy.toFixed(1)}px)`; };
+  const spot = (el, fx = .5, fy = .5) => { const a = el.getBoundingClientRect(), r = desk.getBoundingClientRect(); return [a.left - r.left + a.width * fx, a.top - r.top + a.height * fy]; };
+  function glide([tx, ty], me, draw) {
+    const fx = gx, fy = gy, far = Math.hypot(tx - fx, ty - fy), ms = calm.matches ? 1 : Math.max(350, Math.min(950, far * 1.9)), t0 = performance.now();
+    return new Promise((ok, no) => { (function go(now) {
+      if (me !== turn) return no(STOP);
+      const t = Math.min(1, Math.max(0, now - t0) / ms), q = t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
+      gx = fx + (tx - fx) * q; gy = fy + (ty - fy) * q - Math.sin(Math.PI * t) * Math.min(26, far * .07); place(); draw?.(); t < 1 ? requestAnimationFrame(go) : ok();
+    })(t0); });
+  }
+  const tap = async (me) => { ghost.classList.remove("tap"); void ghost.offsetWidth; ghost.classList.add("tap"); await wait(260, me); };
+  async function type(el, text, me) {
+    el.dataset.lit = ""; el.value = "";
+    try { if (calm.matches) el.value = text; else for (const c of text) { el.value += c; await wait(text.length > 40 ? 16 : 34, me); } } finally { delete el.dataset.lit; if (me !== turn && el.value !== text) el.value = text; }
+  }
+  function frameBox(a, b) { let s = term.querySelector(".scan"); if (!s) { s = document.createElement("div"); s.className = "scan"; term.append(s); } Object.assign(s.style, { left: Math.min(a[0], b[0]) + "px", top: Math.min(a[1], b[1]) + "px", width: Math.abs(a[0] - b[0]) + "px", height: Math.abs(a[1] - b[1]) + "px" }); }
+  const clean = () => term.querySelector(".scan")?.remove();
+
+  // What he does once you said yes
+  const DO = {
+    async fill(me) { say(""); await type($("t-name"), "Asha Rao", me); await type($("t-mail"), "asha@example.com", me); cheer("Done. Sending it is up to you."); },
+    async polite(me) {
+      if ($("t-msg").value.trim() !== ROUGH) { cheer("On your PC I'd polish your own words. Here I only know my example.", 4200); return; }
+      say("Writing…"); await wait(500, me); await type($("t-msg"), "Hi! Could you please send me the Arduino code when you get a chance? I need it today. Thank you!", me); cheer("There. Much nicer!");
+    },
+    async error(me) { say("Let me see…"); await wait(800, me); pose = "cheer"; frame = 0; setTimeout(() => { pose = "idle"; }, 900); say("Another program is using COM3. Close the Serial Monitor and run it again.", "", 6500); },
+    async dress(me) { const w = DRESS[(DRESS.indexOf(wears) + 1) % DRESS.length]; say("Okay!"); await dress(w); await wait(150, me); cheer("How do I look?"); },
+  };
+  const finish = (k) => { done.add(k); };
+  const light = (k) => document.querySelectorAll("[data-try]").forEach((b) => b.dataset.try === k ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
+  function again(k) { if (k === "fill") { $("t-name").value = $("t-mail").value = ""; } if (k === "polite") $("t-msg").value = ROUGH; if (k === "error") clean(); }
+
+  /** One try, done by the arrow: go there, he offers, press yes. */
+  async function one(k, me) {
+    light(k); again(k);
+    if (k === "dress") { await glide([desk.clientWidth * .74, desk.clientHeight * .62], me); await wait(450, me); return DO.dress(me); }
+    if (k === "error") {
+      const r = term.getBoundingClientRect(), c = term.querySelectorAll("code")[1], cr = c.getBoundingClientRect(), a = [cr.left - r.left - 7, cr.top - r.top - 5], b = [cr.right - r.left + 5, cr.bottom - r.top + 5], d = desk.getBoundingClientRect(), o = [r.left - d.left, r.top - d.top];
+      await glide([o[0] + a[0], o[1] + a[1]], me); await tap(me); await glide([o[0] + b[0], o[1] + b[1]], me, () => frameBox(a, [gx - o[0], gy - o[1]])); frameBox(a, b); return DO.error(me);
+    }
+    await glide(spot(k === "fill" ? $("t-name") : $("t-msg"), .55, .6), me); await wait(650, me); hold = true; say(LINES[k], k); offer = ""; await wait(900, me);
+    await glide(spot(yes, .5, .55), me); await tap(me); hold = false; return DO[k](me);
+  }
+  async function show(list, from) {
+    const me = ++turn; tried = true; auto = true; hold = false; clearTimeout(rest); say("");
+    if (from) { const r = desk.getBoundingClientRect(), b = from.getBoundingClientRect(); gx = Math.max(6, Math.min(desk.clientWidth - 30, b.left + b.width / 2 - r.left)); gy = Math.max(6, Math.min(desk.clientHeight - 40, b.top + b.height / 2 - r.top)); } else { gx = desk.clientWidth * .7; gy = desk.clientHeight * .7; }
+    place(); ghost.classList.add("on"); $("auto").textContent = "Stop"; wake();
+    try { for (const k of list) { await one(k, me); finish(k); await wait(k === "error" ? 4200 : 1900, me); } } catch (e) { if (e !== STOP) throw e; }
+    if (me === turn) end();
+  }
+  function end() { turn++; auto = hold = false; ghost.classList.remove("on"); $("auto").textContent = "Show me all of it"; light(""); wake(); }
+  document.querySelectorAll("[data-try]").forEach((b) => b.onclick = () => { if (innerWidth < 861) desk.scrollIntoView({ block: "nearest", behavior: calm.matches ? "auto" : "smooth" }); show([b.dataset.try], b); });
+  $("auto").onclick = () => { if (auto) { end(); say(""); } else show(["fill", "polite", "error", "dress"], $("auto")); };
+
+  // Your own arrow. Resting on something is enough for him to offer.
+  const accept = (k) => { const me = ++turn; finish(k); say(""); DO[k](me).catch(() => {}); };
+  yes.onclick = () => { if (offer) accept(offer); };
+  let gone = null;
+  addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    const p = { x: e.clientX, y: e.clientY }, r = desk.getBoundingClientRect(), here = inside(p, r); at = p;
+    // He stands next to a row of buttons, not on it
+    const list = e.target.closest?.(".faces, .doors, .say, .tries"); if (list) { const q = list.getBoundingClientRect(); if (list.matches(".tries")) p.beside = q.right + 54; else p.below = q.bottom + 104; }
+    if (auto && here) { gone ??= p; if (Math.hypot(p.x - gone.x, p.y - gone.y) > 30) { gone = null; end(); say("Your turn!", "", 1600); } } else if (!auto) gone = null;
+    if (roam && !busy()) { if (!out) move(true); }
+    if (offer) { const q = pal.getBoundingClientRect(); if (Math.hypot(p.x - q.left, p.y - q.top + 60) > 260) say(""); }
+    clearTimeout(rest);
+    if (!auto && !offer) { const el = e.target.closest?.("[data-help]"), b = e.target.closest?.('[data-open="beta"]');
+      if (el && !done.has(el.dataset.help)) rest = setTimeout(() => { const k = el.dataset.help; tried = true; k === "error" ? say("Draw a box around the red line, and I'll explain it.", "", 4000) : say(LINES[k], k); }, 550);
+      else if (b && roam && !busy()) rest = setTimeout(() => say("Press it, and I may move in with you.", "", 3000), 500); }
+    wake();
+  }, { passive: true });
+  document.documentElement.addEventListener("mouseleave", () => { at = null; clearTimeout(rest); });
+  // Drawing a box around the error, like on a real screen
+  let drag = null;
+  term.onpointerdown = (e) => { if (auto) return; const r = term.getBoundingClientRect(); drag = [e.clientX - r.left, e.clientY - r.top]; clean(); if (e.pointerType === "mouse") term.setPointerCapture(e.pointerId); tried = true; };
+  term.onpointermove = (e) => { if (!drag) return; const r = term.getBoundingClientRect(); frameBox(drag, [Math.max(2, Math.min(r.width - 4, e.clientX - r.left)), Math.max(2, Math.min(r.height - 4, e.clientY - r.top))]); };
+  term.onpointerup = () => { if (!drag) return; const s = term.querySelector(".scan"); if (!s || s.offsetWidth < 24 || s.offsetHeight < 12) { const c = term.querySelectorAll("code")[1]; frameBox([c.offsetLeft - 7, c.offsetTop - 5], [c.offsetLeft + c.offsetWidth + 5, c.offsetTop + c.offsetHeight + 5]); } drag = null; accept("error"); };
+  term.onpointercancel = () => { drag = null; clean(); };
+
+  // Following you over the whole page, until you send him home
+  function follow(on, told) {
+    roam = on; $("follows").hidden = on || !mouse.matches; $("gohome").hidden = !on;
+    if (on) { if (at && !busy()) move(true); } else move(false);
+    if (told) { keep("kibee-home", on ? "0" : "1"); if (on) say("Right behind you!", "", 1800); } wake();
+  }
+  $("follows").onclick = () => follow(true, true); $("gohome").onclick = () => follow(false, true);
+  document.querySelectorAll("dialog").forEach((d) => { new MutationObserver(() => { if (d.open && out) move(false); else if (!d.open && roam && at) move(true); wake(); }).observe(d, { attributes: true, attributeFilter: ["open"] }); });
+  // Pick an outfit further down, and he wears it too
+  faces.forEach((f) => f.addEventListener("click", () => { if (out) dress(f.dataset.w).then(() => cheer("Like this?", 1800)); }));
+
+  let soon = 0;
+  new IntersectionObserver(([e]) => {
+    seen = e.isIntersecting; clearTimeout(soon);
+    if (seen) { if (!wears) { const h = home(); if (!out) { x = h.x; y = h.y; } dress("hoodie"); } wake(); if (e.intersectionRatio > .55 && !tried && !calm.matches) soon = setTimeout(() => { if (!tried && !busy()) show(["fill", "polite", "error", "dress"]); }, 1800); }
+    else if (auto) { end(); say(""); }
+  }, { threshold: [0, .56] }).observe(desk);
+  document.addEventListener("visibilitychange", wake);
+  addEventListener("resize", () => { if (!out && !auto) { const h = home(); x = h.x; y = h.y; } wake(); });
+  if (mouse.matches && !calm.matches) { dress("hoodie"); const r = desk.getBoundingClientRect(), h = home(); x = h.x; y = h.y; follow(keep("kibee-home") !== "1"); }
+  pal.state = () => ({ x, y, out, roam, auto, offer, wears, walking, said: words.textContent, on: box.classList.contains("on") });
+})();
 </script>
 </body>
 </html>
