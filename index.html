@@ -19,12 +19,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png">
 <link rel="preload" href="img/rubik.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://heykibee.github.io/#site", "url": "https://heykibee.github.io/", "name": "KiBEE", "inLanguage": "en"}, {"@type": "SoftwareApplication", "@id": "https://heykibee.github.io/#app", "name": "KiBEE", "url": "https://heykibee.github.io/", "image": "https://heykibee.github.io/img/card.png", "description": "KiBEE is a fluffy panda that lives on your Windows 11 desktop. Say what you need by voice, and it does it: apps, reminders, files, meetings and coding sessions.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows 11", "featureList": ["Files you feed it: Drop a PDF, a Word file or a photo of a letter on it. It keeps the main points, numbers and dates, answers from them later, and can fill in a form with them.", "Your coding work: It knows your sessions in Claude, Codex and Antigravity: which one is waiting for you, and what each one is doing. Draw a box around an error and it explains it.", "Calls and videos: Live captions for anything your PC plays. In a meeting it takes notes, then writes a short summary with the to-dos when it ends.", "Your PC: Open apps, arrange windows, change the volume, find and edit files. It writes your WhatsApp messages and waits for your yes. For anything else, it can click through the app the way you would.", "Your day: Reminders, timers, a to-do list, habits and your Google Calendar. Say good morning and it tells you what's ahead.", "Your workbench: Screw holes, resistors, track widths and ESP32 pins come from tables and formulas, not from an AI. It knows the shortcuts in KiCad, EasyEDA and Fusion, and finds parts in the shops you choose.", "Talking: Say its name, or click the grass under its feet. Have a live call online, or chat offline with nothing leaving your PC. You can practise spoken English too, up to a full mock IELTS Speaking test.", "Company: It dances, sulks, naps and changes outfits. When you play a game or unplug the charger, it calms down and leaves the power to you."], "sameAs": ["https://www.instagram.com/kibee.dev/", "https://github.com/heykibee"]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://heykibee.github.io/#site", "url": "https://heykibee.github.io/", "name": "KiBEE", "inLanguage": "en"}, {"@type": "SoftwareApplication", "@id": "https://heykibee.github.io/#app", "name": "KiBEE", "url": "https://heykibee.github.io/", "image": "https://heykibee.github.io/img/card.png", "description": "KiBEE is a fluffy panda that lives on your Windows 11 desktop. Say what you need by voice, and it does it: apps, reminders, files, meetings and coding sessions.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows 11", "featureList": ["Claude sessions: It knows your sessions in Claude, Codex and Antigravity. Ask who needs you, or what one of them is doing, without opening a window. While Claude works, catch its real files in a small game.", "Live calls with Claude: Start Claude's own voice call from anywhere on your PC, in the session you name. KiBEE steps aside and stays quiet until you say its name. It works with Antigravity too.", "Files you feed it: Drop a PDF, a Word file or a photo of a letter on it. It keeps the main points, numbers and dates, answers from them later, and can fill in a form with them.", "Meetings: In a meeting it takes notes, then writes a short summary with the to-dos when it ends. Live captions work for anything your PC plays.", "Your PC: Open apps, arrange windows, change the volume, find and edit files. It writes your WhatsApp messages and waits for your yes. For anything else, it can click through the app the way you would.", "Your day: Reminders, timers, a to-do list, habits and your Google Calendar. Say good morning and it tells you what's ahead.", "Your workbench: Screw holes, resistors, track widths and ESP32 pins come from tables and formulas, not from an AI. It knows the shortcuts in KiCad, EasyEDA and Fusion, finds parts in the shops you choose, and explains the error you draw a box around.", "Talking: Say its name, or click the grass under its feet. Have a live call online, or chat offline with nothing leaving your PC. You can practise spoken English too, up to a full mock IELTS Speaking test.", "Company: It dances, sulks, naps and changes outfits. When you play a game or unplug the charger, it calms down and leaves the power to you."], "sameAs": ["https://www.instagram.com/kibee.dev/", "https://github.com/heykibee"]}]}</script>
 <style>
 @font-face { font-family: Rubik; src: url(img/rubik.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
 :root { --paper: #fffdf8; --ink: #2a2832; --soft: #625d6c; --line: #e6dfd1; --honey: #ffbf2b; --sky: #1f78d6; --sand: #f5efe2; --out: cubic-bezier(.23, 1, .32, 1); }
 * { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 24px; accent-color: var(--sky); }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; accent-color: var(--sky); }
 body { background: var(--paper); color: var(--ink); font: 400 17px/1.55 Rubik, "Segoe UI", sans-serif; }
 ::selection { background: var(--honey); color: var(--ink); }
 button, select { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
@@ -51,36 +51,61 @@ h1 { font-size: clamp(42px, 6vw, 72px); line-height: 1.02; letter-spacing: -.025
 .get p + p { margin-top: 8px; font-size: 16px; color: var(--soft); }
 
 .stage { display: grid; justify-items: center; }
-.reply { position: relative; display: grid; place-items: center; width: min(380px, 100%); min-height: 92px; padding: 14px 22px; border-radius: 24px; background: #fff; box-shadow: 0 0 0 1.5px var(--line); text-align: center; line-height: 1.4; text-wrap: balance; }
+.reply { position: relative; padding: 12px 20px; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1.5px var(--line); text-align: center; line-height: 1.4; transform-origin: 50% calc(100% + 24px); transition: transform 260ms var(--out) 350ms, opacity 200ms var(--out) 350ms; }
+@starting-style { .reply { opacity: 0; transform: scale(.94); } }
 .reply::after { content: ""; position: absolute; bottom: -8.5px; left: 50%; width: 15px; height: 15px; margin-left: -7px; background: #fff; border: solid var(--line); border-width: 0 1.5px 1.5px 0; border-radius: 0 0 4px; transform: rotate(45deg); }
-.stage img { display: block; width: auto; max-width: 100%; height: 400px; margin-top: 4px; }
+.stage img { display: block; width: auto; max-width: 100%; height: 430px; margin-top: 8px; }
 
-.stage .say { justify-content: center; margin-top: 16px; }
-.say { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-.say button { position: relative; overflow: hidden; isolation: isolate; padding: 10px 16px; border-radius: 16px 16px 16px 5px; background: var(--sand); font-size: 16px; line-height: 1.35; text-align: left; transition: transform 140ms var(--out); }
-.say button:active { transform: scale(.97); }
-.say button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-/* How far the recording is */
-.say button::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #54505f; opacity: 0; transform: scaleX(var(--at, 0)); transform-origin: 0 50%; }
-.say button[aria-pressed="true"]::before { opacity: 1; transition: transform 260ms linear; }
+.stage .say { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+.say a { padding: 10px 16px; border-radius: 16px 16px 16px 5px; background: var(--sand); font-size: 16px; line-height: 1.35; text-decoration: none; transition: transform 140ms var(--out); }
+.say a:active, .hold:active { transform: scale(.97); }
+.play { transition: transform 160ms var(--out); } .play:active { transform: scale(.99); }
 
-.live { padding: 72px 0 40px; border-top: 1.5px solid var(--line); }
+.claude { background: var(--ink); color: var(--paper); }
+.claude .in { padding: 96px 0 104px; }
+.claude .big, .claude .words p, .claude figure p, .claude .three p { color: #c9c3d4; }
+.claude .big { margin-top: 16px; max-width: 54ch; font-size: 20px; }
+.claude .play { background: #3a3745; }
+.claude ol { padding: 0; list-style: none; }
+.claude figure p { font-size: 16px; line-height: 1.45; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 8px; }
+.three h4 { margin: 18px 0 0; font-size: 20px; font-weight: 600; line-height: 1.25; }
+.three p { margin-top: 6px; }
+.claude .scene { margin: 0; background: #3a3745; color: var(--ink); }
+.claude .scene > div.done { background: #17161c; }
+
+.live { padding: 96px 0 24px; }
 .live > p { margin-top: 12px; max-width: 62ch; color: var(--soft); }
-.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: 0 52px; margin-top: 12px; }
-.asks { grid-column: 1; grid-row: 1; }
-.screen { grid-column: 2; grid-row: 1; }
-.view { position: sticky; top: max(16px, 50svh - 300px); margin: 40px 0; overflow: hidden; border-radius: 16px; background: #4f9468; box-shadow: 0 14px 34px rgb(50 44 20 / .17); aspect-ratio: 1000 / 824; max-height: calc(100svh - 32px); }
-.view video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.keys { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 8px; }
-.keys button { display: flex; align-items: center; gap: 8px; min-width: 44px; height: 44px; padding: 0 12px; border-radius: 12px; background: var(--paper); font-size: 15px; font-weight: 500; transition: transform 140ms var(--out); }
-.keys button:active { transform: scale(.97); }
-.keys svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.keys [data-on="true"] .off, .keys [data-on="false"] .on { display: none; }
+.jump { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 4px; margin: 28px 0 0 -12px; padding: 10px 0; background: var(--paper); font-size: 16px; }
+.jump::after { content: ""; position: absolute; inset: auto 0 0 12px; height: 1.5px; background: var(--line); }
+.jump div { display: flex; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.jump a { flex: none; padding: 8px 12px; border-radius: 10px; text-decoration: none; white-space: nowrap; transition: background-color 160ms ease; }
+.jump a[aria-current] { background: var(--honey); }
+.hold { flex: none; margin-left: auto; padding: 8px 14px; border-radius: 10px; background: var(--sand); font-weight: 500; transition: transform 140ms var(--out); }
+/* What you say, and right under it KiBEE doing it */
+figure { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0; scroll-margin-top: 20svh; }
+figcaption { padding: 8px 14px; border-radius: 14px 14px 14px 4px; background: var(--sand); color: var(--ink); font-size: 16px; line-height: 1.35; }
+.play { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; border-radius: 14px; background: #4f9468; aspect-ratio: 4 / 3; }
+.play::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1.5px rgb(42 40 50 / .12); }
+.play video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.play svg { position: absolute; left: 12px; bottom: 12px; width: 44px; height: 44px; padding: 11px; border-radius: 12px; background: var(--paper); fill: var(--ink); opacity: 0; }
+.play.off svg { opacity: 1; }
+figure:target figcaption, .claude figure:target figcaption { background: var(--honey); }
 h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.08; letter-spacing: -.02em; }
-.ask { padding: 44px 0; }
-.ask + .ask { border-top: 1.5px solid var(--line); }
-h3 { font-size: 27px; line-height: 1.2; letter-spacing: -.012em; }
-.ask > p { margin-top: 12px; max-width: 52ch; }
+.ask { padding: 64px 0; }
+.live #your-pc .loops { grid-template-columns: calc((100% - 135px) / 3) minmax(0, 1fr); }
+.live #your-pc figure:first-child { grid-column: 2; grid-row: 1 / 3; }
+.live #your-pc .words { margin-left: calc((100% - 135px) / 3 + 28px); }
+h3 { font-size: 32px; line-height: 1.15; letter-spacing: -.015em; }
+.words p { margin-top: 12px; max-width: 62ch; }
+.loops { display: grid; gap: 28px; }
+/* Two or four: the words stand beside them */
+.n2, .n4 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr); gap: 52px; }
+.n2 .loops, .n4 .loops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.n4 .words { position: sticky; top: 92px; align-self: start; }
+/* Three: one large, two beside it, both ending on the same line */
+.n3 .loops { grid-template-columns: minmax(0, 1fr) calc((100% - 135px) / 3); margin-top: 30px; }
+.n3 figure:first-child { grid-row: 1 / 3; }
 
 .give { background: var(--honey); }
 .give .in { padding: 88px 0 96px; }
@@ -88,11 +113,38 @@ h3 { font-size: 27px; line-height: 1.2; letter-spacing: -.012em; }
 .rule select { appearance: none; max-width: 100%; padding: 0 1.15em .04em .32em; margin-left: -.1em; border-radius: .28em; background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%232a2832' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E") no-repeat right .38em center / .38em; font-weight: inherit; letter-spacing: inherit; field-sizing: content; }
 .rule option { font-size: 17px; font-weight: 400; letter-spacing: 0; }
 .told { margin-top: 18px; font-size: 20px; }
+/* Small drawn scenes for what was never filmed. One round takes 8 seconds. */
+.scene { position: relative; width: 100%; margin-bottom: 22px; overflow: hidden; border-radius: 14px; background: #fff3cd; aspect-ratio: 4 / 3; font-size: 15px; line-height: 1.3; container-type: inline-size; }
+.scene img { position: absolute; right: 2%; bottom: 2%; width: 44%; height: auto; }
+.scene > div { position: absolute; border-radius: 12px; background: var(--paper); box-shadow: 0 4px 14px rgb(90 60 0 / .16); }
+.scene b { font-weight: 600; }
+.says { right: 5%; top: 8%; max-width: 62%; padding: 10px 14px; animation: says 8s infinite both; transform-origin: 80% 100%; }
+.sheet { left: 5%; top: 28%; min-width: 41%; padding: 12px 14px; animation: read 8s infinite both; }
+.sheet i.no::before { display: none; }
+.sheet i.pick { margin: 0 -8px; padding: 0 8px; border-radius: 6px; animation: pick 8s infinite both; }
+@keyframes pick { 0%, 46% { background: transparent; } 50%, 94% { background: var(--honey); } 100% { background: transparent; } }
+.sheet i { display: flex; align-items: center; gap: 8px; height: 22px; font-style: normal; white-space: nowrap; }
+.sheet i::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 4px; box-shadow: inset 0 0 0 2px var(--sky); animation: tick 8s infinite both; animation-delay: var(--d); }
+.box { left: 7%; top: 46%; width: 50%; padding: 10px 12px; }
+.box span { display: block; height: 30px; margin-top: 5px; padding: 5px 8px; border-radius: 7px; box-shadow: inset 0 0 0 1.5px var(--sky); overflow: hidden; white-space: nowrap; font-size: 14px; }
+.box span em { display: block; font-style: normal; animation: typed 8s infinite both; }
+.scene > div.done { left: 7%; top: 44%; width: 46%; padding: 12px 14px; background: var(--ink); color: var(--paper); animation: read 8s infinite both; }
+.done u { display: block; height: 8px; margin-top: 10px; border-radius: 4px; background: #54505f; text-decoration: none; overflow: hidden; }
+.done u::before { content: ""; display: block; height: 100%; border-radius: 4px; background: var(--honey); transform-origin: 0 50%; animation: fills 8s infinite both; }
+@keyframes says { 0%, 38% { opacity: 0; transform: scale(.94); } 42%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes read { 0% { opacity: 0; transform: translateX(-16%); } 6%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes tick { 0%, 46% { background: transparent; } 50%, 78% { background: var(--sky); } 84%, 100% { background: transparent; } }
+@keyframes typed { 0%, 58% { clip-path: inset(0 100% 0 0); } 70%, 94% { clip-path: inset(0); } 100% { clip-path: inset(0 100% 0 0); } }
+@keyframes fills { 0%, 6% { transform: scaleX(0); } 36%, 100% { transform: none; } }
+.scene:not(.on) *, .scene:not(.on) *::before { animation-play-state: paused; }
+.made { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 52px; align-items: center; }
+.made figcaption { background: var(--paper); }
 .ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 64px; }
 .ways h3 { font-size: 21px; }
 .ways p { margin-top: 8px; }
 
-.first { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; padding: 88px 0; }
+.first { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 40px; padding: 96px 0; }
+.first figure { margin-top: 26px; }
 .first h2 { font-size: clamp(30px, 3.4vw, 40px); }
 .first h3, .know dt { font-size: 19px; font-weight: 600; letter-spacing: 0; }
 .first ul { margin-top: 10px; padding: 0; list-style: none; }
@@ -108,37 +160,45 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 @media (hover: hover) and (pointer: fine) {
-  .bar nav a:hover, .say button:hover { background: #ece3cf; }
-  .say button[aria-pressed="true"]:hover { background: var(--ink); }
+  .bar nav a:hover, .say a:hover, .hold:hover, .jump a:not([aria-current]):hover { background: #ece3cf; }
 }
 @media (max-width: 860px) {
   .top { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 20px 0 48px; }
-  .stage img { height: 300px; }
-  .live { padding: 56px 0 24px; }
-  .pair { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
-  /* On a phone the screen stays on top and the words pass under it. */
-  .screen { display: contents; }
-  .view { grid-column: 1; grid-row: 1; top: 0; z-index: 2; margin: 0 -20px; border-radius: 0; max-height: 46svh; width: calc(100% + 40px); }
-  .keys { left: 8px; bottom: 8px; }
-  .keys span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .keys button { justify-content: center; }
-  .asks { grid-row: 2; }
-  .ask { padding: 36px 0; scroll-margin-top: 47svh; }
+  .live { padding: 64px 0 24px; }
+  .claude .in { padding: 64px 0 72px; }
+  .three { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .stage img { height: 320px; }
+  .ask { padding: 44px 0; }
+  .n2, .n4 { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .n4 .words { position: static; }
+  .live #your-pc .words { margin-left: 0; }
+  .n3 .loops { margin-top: 26px; }
+  .made { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .scene { max-width: 460px; }
   .ways, .first, .know dl { grid-template-columns: minmax(0, 1fr); gap: 30px; }
   .give .in, .first { padding: 64px 0; }
   .ways { margin-top: 48px; }
   footer { padding-bottom: 32px; }
 }
-@media (max-width: 480px) { .bar nav { font-size: 15px; } .bar nav a { padding: 8px; } .bar nav { margin-right: -8px; } }
+@media (max-width: 600px) {
+  /* A row to swipe, or the page would never end */
+  .loops, .n2 .loops, .n3 .loops, .n4 .loops, .live #your-pc .loops { display: flex; gap: 14px; margin-inline: -20px; padding: 4px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; }
+  .loops > * { flex: 0 0 min(84%, 400px); scroll-snap-align: start; justify-content: flex-end; }
+  .claude ol > * { display: flex; align-items: flex-start; } .claude ol figure { width: 100%; }
+  .live #your-pc figure:first-child { order: -1; }
+  .jump { margin: 20px -20px 0; padding: 8px 12px; } .jump::after { inset-inline: 0; }
+  .hold span { display: none; }
+}
+@media (max-width: 480px) { .bar nav a:last-child { display: none; } .bar nav { font-size: 15px; } .bar nav a { padding: 8px; } .bar nav { margin-right: -8px; } }
 @media (max-width: 370px) { .bar .me span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .rule { font-size: 21px; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } .scene *, .scene *::before { animation: none !important; } .sheet i::before { background: var(--sky); } }
 </style>
 </head>
 <body>
 <a class="skip" href="#features">Skip to what it can do</a>
 <header class="bar in">
   <a class="me" href="#"><img src="img/icon.png" width="32" height="32" alt=""><span>KiBEE</span></a>
-  <nav aria-label="On this page"><a href="#features">Features</a><a href="#skills">Skills</a><a href="#asks-first">Permissions</a></nav>
+  <nav aria-label="On this page"><a href="#claude-sessions">Claude</a><a href="#features">Features</a><a href="#skills">Skills</a><a href="#asks-first">Permissions</a></nav>
 </header>
 <main>
   <section class="top in">
@@ -152,90 +212,93 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
       </div>
     </div>
     <div class="stage">
-      <p class="reply">Say one of these, and watch me really do it.</p>
+      <p class="reply">Pick one, and watch me do it.</p>
       <img id="him" src="img/hello-still.webp" width="442" height="499" fetchpriority="high" alt="KiBEE, a fluffy panda in a blue hoodie, standing on a patch of grass">
-      <div class="say"><button type="button" aria-pressed="false" data-clip="who">Who needs me in my sessions?</button><button type="button" aria-pressed="false" data-clip="feed">When is my practical exam?</button><button type="button" aria-pressed="false" data-clip="notes">Take meeting notes</button><button type="button" aria-pressed="false" data-clip="dance">When I open Calculator, do a dance</button></div>
+      <div class="say"><a href="#who">Who needs me in my sessions?</a><a href="#claude">Let me talk to Claude</a><a href="#notes">Take meeting notes</a><a href="#dance">When I open Calculator, do a dance</a></div>
     </div>
   </section>
 
-  <section class="live in" id="features">
-    <h2>Watch it work</h2>
-    <p>These are recordings of KiBEE on a real PC. Press a request to play it. Long waits are sped up, the voices were added afterwards, and the files, sessions and meeting were made for filming.</p>
-    <div class="pair">
-      <div class="screen"><div class="view">
-        <video id="film" muted playsinline preload="none" poster="video/feed.webp" width="1000" height="824" aria-label="Recording of KiBEE"></video>
-        <div class="keys">
-          <button type="button" id="run" data-on="false" aria-label="Play"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
-          <button type="button" id="loud" data-on="false"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><span>Turn sound on</span></button>
-        </div>
-      </div></div>
-      <div class="asks">
-        <article class="ask">
-          <h3>Files you feed it</h3>
-          <p>Drop a PDF, a Word file or a photo of a letter on it. It keeps the main points, numbers and dates, answers from them later, and can fill in a form with them.</p>
-          <div class="say"><button type="button" aria-pressed="false" data-clip="feed">When is my practical exam?</button><button type="button" aria-pressed="false" data-clip="form">Fill in a form</button><button type="button" aria-pressed="false" data-clip="doc">Make a Google Doc for my robot demo checklist</button></div>
-        </article>
-        <article class="ask">
-          <h3>Your coding work</h3>
-          <p>It knows your sessions in Claude, Codex and Antigravity: which one is waiting for you, and what each one is doing. Draw a box around an error and it explains it.</p>
-          <div class="say"><button type="button" aria-pressed="false" data-clip="who">Who needs me in my sessions?</button><button type="button" aria-pressed="false" data-clip="scan">Draw a box around an error</button><button type="button" aria-pressed="false" data-clip="snack">What is going on in Snack shop?</button><button type="button" aria-pressed="false" data-clip="claude">Let me talk to Claude in Snack shop</button></div>
-        </article>
-        <article class="ask">
-          <h3>Calls and videos</h3>
-          <p>Live captions for anything your PC plays. In a meeting it takes notes, then writes a short summary with the to-dos when it ends.</p>
-          <div class="say"><button type="button" aria-pressed="false" data-clip="notes">Take meeting notes</button><button type="button" aria-pressed="false" data-clip="caps">Please turn on live captions</button></div>
-        </article>
-        <article class="ask">
-          <h3>Your PC</h3>
-          <p>Open apps, arrange windows, change the volume, find and edit files. It writes your WhatsApp messages and waits for your yes. For anything else, it can click through the app the way you would.</p>
-          <div class="say"><button type="button" aria-pressed="false" data-clip="wa">WhatsApp me that the robot demo is on Monday at ten</button><button type="button" aria-pressed="false" data-clip="small">Make this smaller</button><button type="button" aria-pressed="false" data-clip="polite">Make a rough message polite</button></div>
-        </article>
-        <article class="ask">
-          <h3>Your day</h3>
-          <p>Reminders, timers, a to-do list, habits and your Google Calendar. Say good morning and it tells you what&#x27;s ahead.</p>
-          <div class="say"><button type="button" aria-pressed="false" data-clip="remind">Remind me in one minute to drink water</button><button type="button" aria-pressed="false" data-clip="cal">Add robot demo to my calendar on Monday at ten</button><button type="button" aria-pressed="false" data-clip="todo">Add clean the desk to my to-do list</button><button type="button" aria-pressed="false" data-clip="focus">Start a focus session</button></div>
-        </article>
-        <article class="ask">
-          <h3>Your workbench</h3>
-          <p>Screw holes, resistors, track widths and ESP32 pins come from tables and formulas, not from an AI. It knows the shortcuts in KiCad, EasyEDA and Fusion, and finds parts in the shops you choose.</p>
-          <div class="say"><button type="button" aria-pressed="false" data-clip="m5">What size hole do I need for an M5 screw?</button><button type="button" aria-pressed="false" data-clip="kicad">Check my board</button><button type="button" aria-pressed="false" data-clip="esp">Find an ESP32 board in the shops</button></div>
-        </article>
-        <article class="ask">
-          <h3>Talking</h3>
-          <p>Say its name, or click the grass under its feet. Have a live call online, or chat offline with nothing leaving your PC. You can practise spoken English too, up to a full mock IELTS Speaking test.</p>
-          <div class="say"><button type="button" aria-pressed="false" data-clip="live">What do you like more, bamboo or bugs?</button><button type="button" aria-pressed="false" data-clip="english">Let&#x27;s practise English</button></div>
-        </article>
-        <article class="ask">
-          <h3>Company</h3>
-          <p>It dances, sulks, naps and changes outfits. When you play a game or unplug the charger, it calms down and leaves the power to you.</p>
-          <div class="say"><button type="button" aria-pressed="false" data-clip="dance">When I open Calculator, do a dance</button><button type="button" aria-pressed="false" data-clip="throw">Throw it</button><button type="button" aria-pressed="false" data-clip="wear">Dress it up</button></div>
-        </article>
+  <section class="claude" id="claude-sessions">
+    <div class="in">
+      <h2>It looks after your Claude sessions</h2>
+      <p class="big">For developers and engineers with more work open than they can watch. KiBEE uses the Claude app you already have, with your own sign-in.</p>
+      <article class="ask n3">
+        <div class="words"><h3>Know what every session is doing</h3><p>It knows your sessions in Claude, Codex and Antigravity. Ask who needs you, or what one of them is doing, without opening a window. While Claude works, catch its real files in a small game.</p></div>
+        <div class="loops"><figure id="who"><figcaption>Who needs me in my sessions?</figcaption><button type="button" class="play" aria-label="Pause: Who needs me in my sessions?"><video muted loop playsinline preload="none" width="720" height="540" poster="video/who.webp" data-src="video/who.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button></figure><figure id="snack"><figcaption>What is going on in Snack shop?</figcaption><button type="button" class="play" aria-label="Pause: What is going on in Snack shop?"><video muted loop playsinline preload="none" width="720" height="540" poster="video/snack.webp" data-src="video/snack.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button></figure><figure id="game"><figcaption>Catch the files while Claude works</figcaption><button type="button" class="play" aria-label="Pause: Catch the files while Claude works"><video muted loop playsinline preload="none" width="720" height="540" poster="video/game.webp" data-src="video/game.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button></figure></div>
+      </article>
+      <article class="ask n4">
+        <div class="words"><h3>Live calls with Claude</h3><p>Start Claude&#x27;s own voice call from anywhere on your PC, in the session you name. KiBEE steps aside and stays quiet until you say its name. It works with Antigravity too.</p></div>
+        <ol class="loops"><li><figure id="claude"><figcaption>Let me talk to Claude in Snack shop</figcaption><button type="button" class="play" aria-label="Pause: Let me talk to Claude in Snack shop"><video muted loop playsinline preload="none" width="720" height="540" poster="video/claude.webp" data-src="video/claude.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button><p>KiBEE starts the call in that session.</p></figure></li><li><figure id="hey"><figcaption>Hey KiBEE</figcaption><button type="button" class="play" aria-label="Pause: Hey KiBEE"><video muted loop playsinline preload="none" width="720" height="540" poster="video/hey.webp" data-src="video/hey.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button><p>Claude&#x27;s microphone goes off, so only KiBEE hears you.</p></figure></li><li><figure id="back"><figcaption>Back to Claude</figcaption><button type="button" class="play" aria-label="Pause: Back to Claude"><video muted loop playsinline preload="none" width="720" height="540" poster="video/back.webp" data-src="video/back.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button><p>The microphone comes on again and the call goes on.</p></figure></li><li><figure id="hang"><figcaption>Hang up</figcaption><button type="button" class="play" aria-label="Pause: Hang up"><video muted loop playsinline preload="none" width="720" height="540" poster="video/hang.webp" data-src="video/hang.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button><p>The call ends, and your session is still there.</p></figure></li></ol>
+      </article>
+      <div class="three">
+        <div><div class="scene" aria-hidden="true"><div class="box"><b>Claude, Snack shop</b><span><em>Add a dark mode</em></span></div><img src="img/p-listen-still.webp" data-src="img/p-listen.webp" width="240" height="271" loading="lazy" alt=""><div class="says">On it. I'll tell Claude.</div></div><h4>Give Claude a task by voice</h4><p>Say what you want built. KiBEE puts it into the right session and sends it.</p></div>
+        <div><div class="scene" aria-hidden="true"><div class="sheet"><b>Your work</b><i class="no pick">Checkout page</i><i class="no">Login form</i><i class="no">Sensor driver</i></div><img src="img/p-work-still.webp" data-src="img/p-work.webp" width="240" height="271" loading="lazy" alt=""><div class="says">Found it. Shall I go on?</div></div><h4>Pick up old work</h4><p>Say "go on with the checkout page". KiBEE finds the session it belongs to, and asks before it continues.</p></div>
+        <div><div class="scene" aria-hidden="true"><div class="done"><b>Claude asks</b><br>Run the tests?</div><img src="img/p-hello-still.webp" data-src="img/p-hello.webp" width="240" height="271" loading="lazy" alt=""><div class="says">Claude needs your yes.</div></div><h4>Hear what Claude is asking</h4><p>KiBEE reads the question to you. It can say no for you, but the yes is always your own click.</p></div>
       </div>
     </div>
   </section>
 
+  <section class="live in" id="features">
+    <h2>Everything else it does</h2>
+    <p>All of these are recordings of KiBEE on a real PC. Long waits are sped up, and the files and the meeting were made for filming.</p>
+    <nav class="jump" aria-label="Topics"><div><a href="#files-you-feed-it">Files you feed it</a><a href="#meetings">Meetings</a><a href="#your-pc">Your PC</a><a href="#your-day">Your day</a><a href="#your-workbench">Your workbench</a><a href="#talking">Talking</a><a href="#company">Company</a></div><button type="button" class="hold" id="hold">Pause</button></nav>
+    <article class="ask n3" id="files-you-feed-it">
+      <div class="words"><h3>Files you feed it</h3><p>Drop a PDF, a Word file or a photo of a letter on it. It keeps the main points, numbers and dates, answers from them later, and can fill in a form with them.</p></div>
+      <div class="loops"><figure id="form"><figcaption>Fill in a form</figcaption><button type="button" class="play" aria-label="Pause: Fill in a form"><video muted loop playsinline preload="none" width="720" height="540" poster="video/form.webp" data-src="video/form.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button></figure><figure id="feed"><figcaption>When is my practical exam?</figcaption><button type="button" class="play" aria-label="Pause: When is my practical exam?"><video muted loop playsinline preload="none" width="720" height="540" poster="video/feed.webp" data-src="video/feed.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button></figure><figure id="doc"><figcaption>Make a Google Doc for my checklist</figcaption><button type="button" class="play" aria-label="Pause: Make a Google Doc for my checklist"><video muted loop playsinline preload="none" width="720" height="540" poster="video/doc.webp" data-src="video/doc.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button></figure></div>
+    </article>
+    <article class="ask n2" id="meetings">
+      <div class="words"><h3>Meetings</h3><p>In a meeting it takes notes, then writes a short summary with the to-dos when it ends. Live captions work for anything your PC plays.</p></div>
+      <div class="loops"><figure id="notes"><figcaption>Take meeting notes</figcaption><button type="button" class="play" aria-label="Pause: Take meeting notes"><video muted loop playsinline preload="none" width="720" height="540" poster="video/notes.webp" data-src="video/notes.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button></figure><figure id="caps"><figcaption>Please turn on live captions</figcaption><button type="button" class="play" aria-label="Pause: Please turn on live captions"><video muted loop playsinline preload="none" width="720" height="540" poster="video/caps.webp" data-src="video/caps.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button></figure></div>
+    </article>
+    <article class="ask n3" id="your-pc">
+      <div class="words"><h3>Your PC</h3><p>Open apps, arrange windows, change the volume, find and edit files. It writes your WhatsApp messages and waits for your yes. For anything else, it can click through the app the way you would.</p></div>
+      <div class="loops"><figure id="polite"><figcaption>Make a rough message polite</figcaption><button type="button" class="play" aria-label="Pause: Make a rough message polite"><video muted loop playsinline preload="none" width="720" height="540" poster="video/polite.webp" data-src="video/polite.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button></figure><figure id="wa"><figcaption>WhatsApp me about the robot demo</figcaption><button type="button" class="play" aria-label="Pause: WhatsApp me about the robot demo"><video muted loop playsinline preload="none" width="720" height="540" poster="video/wa.webp" data-src="video/wa.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button></figure><figure id="small"><figcaption>Make this smaller</figcaption><button type="button" class="play" aria-label="Pause: Make this smaller"><video muted loop playsinline preload="none" width="720" height="540" poster="video/small.webp" data-src="video/small.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button></figure></div>
+    </article>
+    <article class="ask n4" id="your-day">
+      <div class="words"><h3>Your day</h3><p>Reminders, timers, a to-do list, habits and your Google Calendar. Say good morning and it tells you what&#x27;s ahead.</p></div>
+      <div class="loops"><figure id="remind"><figcaption>Remind me in one minute to drink water</figcaption><button type="button" class="play" aria-label="Pause: Remind me in one minute to drink water"><video muted loop playsinline preload="none" width="720" height="540" poster="video/remind.webp" data-src="video/remind.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button></figure><figure id="cal"><figcaption>Add robot demo to my calendar</figcaption><button type="button" class="play" aria-label="Pause: Add robot demo to my calendar"><video muted loop playsinline preload="none" width="720" height="540" poster="video/cal.webp" data-src="video/cal.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button></figure><figure id="todo"><figcaption>Add clean the desk to my to-do list</figcaption><button type="button" class="play" aria-label="Pause: Add clean the desk to my to-do list"><video muted loop playsinline preload="none" width="720" height="540" poster="video/todo.webp" data-src="video/todo.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button></figure><figure id="focus"><figcaption>Start a focus session</figcaption><button type="button" class="play" aria-label="Pause: Start a focus session"><video muted loop playsinline preload="none" width="720" height="540" poster="video/focus.webp" data-src="video/focus.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button></figure></div>
+    </article>
+    <article class="ask n4" id="your-workbench">
+      <div class="words"><h3>Your workbench</h3><p>Screw holes, resistors, track widths and ESP32 pins come from tables and formulas, not from an AI. It knows the shortcuts in KiCad, EasyEDA and Fusion, finds parts in the shops you choose, and explains the error you draw a box around.</p></div>
+      <div class="loops"><figure id="kicad"><figcaption>Check my board</figcaption><button type="button" class="play" aria-label="Pause: Check my board"><video muted loop playsinline preload="none" width="720" height="540" poster="video/kicad.webp" data-src="video/kicad.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button></figure><figure id="m5"><figcaption>What size hole for an M5 screw?</figcaption><button type="button" class="play" aria-label="Pause: What size hole for an M5 screw?"><video muted loop playsinline preload="none" width="720" height="540" poster="video/m5.webp" data-src="video/m5.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button></figure><figure id="scan"><figcaption>Draw a box around an error</figcaption><button type="button" class="play" aria-label="Pause: Draw a box around an error"><video muted loop playsinline preload="none" width="720" height="540" poster="video/scan.webp" data-src="video/scan.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button></figure><figure id="esp"><figcaption>Find an ESP32 board in the shops</figcaption><button type="button" class="play" aria-label="Pause: Find an ESP32 board in the shops"><video muted loop playsinline preload="none" width="720" height="540" poster="video/esp.webp" data-src="video/esp.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button></figure></div>
+    </article>
+    <article class="ask n3" id="talking">
+      <div class="words"><h3>Talking</h3><p>Say its name, or click the grass under its feet. Have a live call online, or chat offline with nothing leaving your PC. You can practise spoken English too, up to a full mock IELTS Speaking test.</p></div>
+      <div class="loops"><figure id="live"><figcaption>What do you like more, bamboo or bugs?</figcaption><button type="button" class="play" aria-label="Pause: What do you like more, bamboo or bugs?"><video muted loop playsinline preload="none" width="720" height="540" poster="video/live.webp" data-src="video/live.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button></figure><figure id="english"><figcaption>Let&#x27;s practise English</figcaption><button type="button" class="play" aria-label="Pause: Let&#x27;s practise English"><video muted loop playsinline preload="none" width="720" height="540" poster="video/english.webp" data-src="video/english.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button></figure><figure id="agy"><figcaption>Talk live with Antigravity</figcaption><button type="button" class="play" aria-label="Pause: Talk live with Antigravity"><video muted loop playsinline preload="none" width="720" height="540" poster="video/agy.webp" data-src="video/agy.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button></figure></div>
+    </article>
+    <article class="ask n4" id="company">
+      <div class="words"><h3>Company</h3><p>It dances, sulks, naps and changes outfits. When you play a game or unplug the charger, it calms down and leaves the power to you.</p></div>
+      <div class="loops"><figure id="steal"><figcaption>It steals your mouse</figcaption><button type="button" class="play" aria-label="Pause: It steals your mouse"><video muted loop playsinline preload="none" width="720" height="540" poster="video/steal.webp" data-src="video/steal.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button></figure><figure id="throw"><figcaption>Throw it</figcaption><button type="button" class="play" aria-label="Pause: Throw it"><video muted loop playsinline preload="none" width="720" height="540" poster="video/throw.webp" data-src="video/throw.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button></figure><figure id="wear"><figcaption>Dress it up</figcaption><button type="button" class="play" aria-label="Pause: Dress it up"><video muted loop playsinline preload="none" width="720" height="540" poster="video/wear.webp" data-src="video/wear.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button></figure><figure id="bye"><figcaption>Bye bye</figcaption><button type="button" class="play" aria-label="Pause: Bye bye"><video muted loop playsinline preload="none" width="720" height="540" poster="video/bye.webp" data-src="video/bye.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button></figure></div>
+    </article>
+  </section>
+
   <section class="give" id="skills">
     <div class="in">
-      <h2>Skills you can give it</h2>
-      <p class="rule"><select id="when" aria-label="When it starts"><option>When I open Blender</option><option>When I plug in the charger</option><option>When I come back</option><option>When I say good morning</option><option>Every weekday at 9</option></select>, <select id="do" aria-label="What KiBEE does"><option>play some music</option><option>start a focus session</option><option>open Spotify</option></select>.</p>
-      <p class="told" id="told" aria-live="polite"></p>
+      <div class="made">
+        <div>
+          <h2>Skills you can give it</h2>
+          <p class="rule"><select id="when" aria-label="When it starts"><option>When I open Blender</option><option>When I plug in the charger</option><option>When I come back</option><option>When I say good morning</option><option>Every weekday at 9</option></select>, <select id="do" aria-label="What KiBEE does"><option>play some music</option><option>start a focus session</option><option>open Spotify</option></select>.</p>
+          <p class="told" id="told" aria-live="polite"></p>
+        </div>
+        <figure id="dance"><figcaption>When I open Calculator, do a dance</figcaption><button type="button" class="play" aria-label="Pause: When I open Calculator, do a dance"><video muted loop playsinline preload="none" width="720" height="540" poster="video/dance.webp" data-src="video/dance.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button></figure>
+      </div>
       <div class="ways">
-        <div><h3>Skills you gave Claude</h3><p>KiBEE reads the skills already in your Claude folder and follows them with its own tools. It never runs the programs inside them.</p></div>
-        <div><h3>Things about you</h3><p>Tell it something once and it remembers. When your pointer rests on a name or email box, it offers to fill it in.</p></div>
-        <div><h3>A voice for your other AIs</h3><p>Claude, Codex and other agents on your PC can ask KiBEE to speak up when work is done, or to ask you a question.</p></div>
+        <div><div class="scene" aria-hidden="true"><div class="sheet"><b>Release notes</b><i style="--d:0s">Read changes</i><i style="--d:.7s">Group them</i><i style="--d:1.4s">Write it up</i></div><img src="img/p-work-still.webp" data-src="img/p-work.webp" width="240" height="271" loading="lazy" alt=""><div class="says">I know this skill.</div></div><h3>Skills you gave Claude</h3><p>KiBEE reads the skills already in your Claude folder and follows them with its own tools. It never runs the programs inside them.</p></div>
+        <div><div class="scene" aria-hidden="true"><div class="box"><b>Email</b><span><em>asha@example.com</em></span></div><img src="img/p-listen-still.webp" data-src="img/p-listen.webp" width="240" height="271" loading="lazy" alt=""><div class="says">Shall I fill that in?</div></div><h3>Things about you</h3><p>Tell it something once and it remembers. When your pointer rests on a name or email box, it offers to fill it in.</p></div>
+        <div><div class="scene" aria-hidden="true"><div class="done"><b>Claude</b><br>Running tests<u></u></div><img src="img/p-cheer-still.webp" data-src="img/p-cheer.webp" width="240" height="271" loading="lazy" alt=""><div class="says">Claude is done. All tests passed!</div></div><h3>A voice for your other AIs</h3><p>Claude, Codex and other agents on your PC can ask KiBEE to speak up when work is done, or to ask you a question.</p></div>
       </div>
     </div>
   </section>
 
   <section class="first in" id="asks-first">
-    <h2>It asks before the risky things</h2>
+    <div><h2>It asks before the risky things</h2><figure id="ask"><figcaption>WhatsApp me about the robot demo</figcaption><button type="button" class="play" aria-label="Pause: WhatsApp me about the robot demo"><video muted loop playsinline preload="none" width="720" height="540" poster="video/ask.webp" data-src="video/ask.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button></figure></div>
     <div>
       <h3>Waits for your yes</h3>
       <ul><li>Sending a WhatsApp message or an email</li><li>Deleting a file or replacing what's in it</li><li>Pressing Send, Post or Buy in an app</li><li>Uploading to your Google Drive</li><li>Running a Python script</li><li>Shutting down the PC</li></ul>
     </div>
     <div>
       <h3>Stays out of</h3>
-      <ul><li>Claude's permission questions</li><li>Banking and payment pages</li><li>Password managers</li><li>Windows Security and the Registry Editor</li></ul>
+      <ul><li>Pressing Allow in Claude</li><li>Banking and payment pages</li><li>Password managers</li><li>Windows Security and the Registry Editor</li></ul>
     </div>
   </section>
 
@@ -252,48 +315,42 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
 <footer class="in"><span>KiBEE for Windows, in beta</span><a href="https://www.instagram.com/kibee.dev/">Instagram</a></footer>
 <script>
 const $ = (id) => document.getElementById(id), calm = matchMedia("(prefers-reduced-motion: reduce)");
-const film = $("film"), all = [...document.querySelectorAll(".say button")], parts = [...document.querySelectorAll(".ask")], mine = (part) => [...part.querySelectorAll("button")];
-let part = parts[0], now = "", halted = calm.matches, near = false, held = 0;
+const plays = [...document.querySelectorAll(".play")], scenes = document.querySelectorAll(".scene");
+let still = calm.matches;
 
-const go = () => { if (!halted && near) film.play().catch(() => {}); };
-/** Shows one real recording. Nothing is fetched before it is wanted. */
-function show(button) {
-  part = button.closest(".ask");
-  for (const b of all) { b.setAttribute("aria-pressed", String(b === button)); b.style.setProperty("--at", 0); }
-  if (now !== button.dataset.clip) {
-    now = button.dataset.clip;
-    film.poster = `video/${now}.webp`; film.src = `video/${now}.mp4`; film.setAttribute("aria-label", `Recording of KiBEE: ${button.textContent}`);
-  } else film.currentTime = 0;
-  go();
+/** A video runs only while it is on screen and nobody stopped it. */
+function set(b) {
+  const v = b.firstElementChild, run = b.seen && !b.stopped;
+  if (run && !v.src) v.src = v.dataset.src;
+  if (run) v.play().catch(() => {}); else v.pause();
+  b.classList.toggle("off", b.stopped);
+  b.setAttribute("aria-label", b.getAttribute("aria-label").replace(/^[A-Z][a-z]+/, b.stopped ? "Play" : "Pause"));
 }
-const playing = () => all.find((b) => b.getAttribute("aria-pressed") === "true");
+function everything() {
+  for (const b of plays) { b.stopped = still; set(b); }
+  for (const s of scenes) s.classList.toggle("on", !still && !!s.seen);
+  $("hold").innerHTML = (still ? "Play" : "Pause") + "<span> all videos</span>"; $("hold").setAttribute("aria-label", still ? "Play all videos" : "Pause all videos");
+}
+const look = new IntersectionObserver((list) => { for (const { target: t, isIntersecting } of list) {
+  t.seen = isIntersecting;
+  if (t.matches(".play")) set(t); else {
+    t.classList.toggle("on", !still && t.seen);
+    const him = t.querySelector("img"); if (t.seen && !still && him.dataset.src) { him.src = him.dataset.src; delete him.dataset.src; }
+  }
+} }, { rootMargin: "80px 0px", threshold: .15 });
+for (const b of plays) b.onclick = () => { b.stopped = !b.stopped; set(b); };
+$("hold").onclick = () => { still = !still; everything(); };
+everything(); for (const x of [...plays, ...scenes]) look.observe(x);
 
-for (const b of all) b.onclick = () => {
-  const real = b.closest(".ask") ? b : all.find((o) => o !== b && o.dataset.clip === b.dataset.clip && o.closest(".ask"));
-  halted = false; held = Date.now() + 1500; near = true; show(real);
-  if (real !== b) real.closest(".ask").scrollIntoView({ block: innerWidth > 860 ? "center" : "start" });
-};
-
-// The part in the middle of the screen plays. Scrolling past quickly changes nothing.
-let wait;
-const middle = new IntersectionObserver((list) => {
-  const seen = list.find((x) => x.isIntersecting)?.target;
-  if (!seen) return;
-  clearTimeout(wait);
-  wait = setTimeout(() => { if (seen !== part && Date.now() > held) show(mine(seen)[0]); }, 220);
-}, { rootMargin: innerWidth > 860 ? "-45% 0px -54% 0px" : "-62% 0px -37% 0px" });
-parts.forEach((p) => middle.observe(p));
-new IntersectionObserver(([x]) => {
-  near = x.isIntersecting;
-  if (!near) film.pause(); else if (!now) show(mine(part)[0]); else go();
-}, { threshold: .35 }).observe(film);
-
-// One after the other through the part he is on, then round again.
-film.onended = () => { const list = mine(part), at = list.indexOf(playing()); show(list[(at + 1) % list.length]); };
-film.ontimeupdate = () => { if (film.duration) playing()?.style.setProperty("--at", film.currentTime / film.duration); };
-film.onplay = film.onpause = () => { const on = !film.paused; $("run").dataset.on = on; $("run").setAttribute("aria-label", on ? "Pause" : "Play"); };
-$("run").onclick = () => { halted = !film.paused; if (halted) film.pause(); else { near = true; if (!now) show(mine(part)[0]); else go(); } };
-$("loud").onclick = () => { film.muted = !film.muted; $("loud").dataset.on = !film.muted; $("loud").lastElementChild.textContent = film.muted ? "Turn sound on" : "Turn sound off"; };
+// The bar says which topic you are in.
+const links = [...document.querySelectorAll(".jump a")], row = document.querySelector(".jump div");
+const where = new IntersectionObserver((list) => { for (const x of list) {
+  const a = links.find((l) => l.hash === "#" + x.target.id);
+  if (!x.isIntersecting) { a.removeAttribute("aria-current"); continue; }
+  a.setAttribute("aria-current", "true");
+  if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: a.offsetLeft - row.offsetLeft - 40, behavior: calm.matches ? "auto" : "smooth" });
+} }, { rootMargin: "-30% 0px -69% 0px" });
+document.querySelectorAll(".live .ask").forEach((x) => where.observe(x));
 
 const rule = () => {
   const w = $("when").value, start = w.replace(/^When I say good morning$/, 'When you say "good morning"').replace(/^When I /, "When you ").replace(/at 9$/, "at 9:00 AM");
