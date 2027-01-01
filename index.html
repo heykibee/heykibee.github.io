@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png">
 <link rel="preload" href="img/rubik.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://heykibee.github.io/#site", "url": "https://heykibee.github.io/", "name": "KiBEE", "inLanguage": "en"}, {"@type": "SoftwareApplication", "@id": "https://heykibee.github.io/#app", "name": "KiBEE", "url": "https://heykibee.github.io/", "image": "https://heykibee.github.io/img/card.png", "description": "KiBEE is a fluffy panda that lives on your Windows 11 desktop. Say what you need by voice, and it does it: apps, reminders, files, meetings and coding sessions.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows 11", "featureList": ["Claude sessions: It knows your sessions in Claude, Codex and Antigravity. Ask who needs you, or what one of them is doing, without opening a window. While Claude works, catch its real files in a small game.", "Live calls with Claude: Start Claude's own voice call from anywhere on your PC, in the session you name. KiBEE steps aside and stays quiet until you say its name. It works with Antigravity too.", "By your side: Say “Follow my cursor” and it shrinks, runs over to your arrow and goes where you go, from one window into the next. Say “Go home” and it walks back to its corner and grows again.", "Files you feed it: Drop a PDF, a Word file or a photo of a letter on it. It keeps the main points, numbers and dates, answers from them later, and can fill in a form with them.", "Meetings: In a meeting it takes notes, then writes a short summary with the to-dos when it ends. Live captions work for anything your PC plays.", "Your PC: Open apps, arrange windows, change the volume, find and edit files. It writes your WhatsApp messages and waits for your yes. For anything else, it can click through the app the way you would.", "Your day: Reminders, timers, a to-do list, habits and your Google Calendar. Say good morning and it tells you what's ahead.", "Your workbench: Screw holes, resistors, track widths and ESP32 pins come from tables and formulas, not from an AI. It knows the shortcuts in KiCad, EasyEDA and Fusion, finds parts in the shops you choose, and explains the error you draw a box around.", "Talking: Say its name, or click the grass under its feet. Have a live call online, or chat offline with nothing leaving your PC. You can practise spoken English too, up to a full mock IELTS Speaking test.", "Company: It stays on your desktop while you work. It strolls about, dances, sulks, naps and changes outfits. When you play a game or unplug the charger, it calms down and leaves the power to you."], "sameAs": ["https://www.instagram.com/kibee.dev/", "https://github.com/heykibee"]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://heykibee.github.io/#site", "url": "https://heykibee.github.io/", "name": "KiBEE", "inLanguage": "en"}, {"@type": "SoftwareApplication", "@id": "https://heykibee.github.io/#app", "name": "KiBEE", "url": "https://heykibee.github.io/", "image": "https://heykibee.github.io/img/card.png", "description": "KiBEE is a fluffy panda that lives on your Windows 11 desktop. Say what you need by voice, and it does it: apps, reminders, files, meetings and coding sessions.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows 11", "featureList": ["Games: Panda Commando, Panda Hills, Defend KiBEE, Head the ball and Bamboo run, on your desktop while Claude works.", "Outfits: 16 things to wear, each with a move.", "Claude sessions: It knows your sessions in Claude, Codex and Antigravity. Ask who needs you, or what one of them is doing, without opening a window. While Claude works, catch its real files in a small game.", "Live calls with Claude: Start Claude's own voice call from anywhere on your PC, in the session you name. KiBEE steps aside and stays quiet until you say its name. It works with Antigravity too.", "By your side: Say “Follow my cursor” and it shrinks, runs over to your arrow and goes where you go, from one window into the next. Say “Go home” and it walks back to its corner and grows again.", "Files you feed it: Drop a PDF, a Word file or a photo of a letter on it. It keeps the main points, numbers and dates, answers from them later, and can fill in a form with them.", "Meetings: In a meeting it takes notes, then writes a short summary with the to-dos when it ends. Live captions work for anything your PC plays.", "Your PC: Open apps, arrange windows, change the volume, find and edit files. It writes your WhatsApp messages and waits for your yes. For anything else, it can click through the app the way you would.", "Your day: Reminders, timers, a to-do list, habits and your Google Calendar. Say good morning and it tells you what's ahead.", "Your workbench: Screw holes, resistors, track widths and ESP32 pins come from tables and formulas, not from an AI. It knows the shortcuts in KiCad, EasyEDA and Fusion, finds parts in the shops you choose, and explains the error you draw a box around.", "Talking: Say its name, or click the grass under its feet. Have a live call online, or chat offline with nothing leaving your PC. You can practise spoken English too, up to a full mock IELTS Speaking test.", "Company: It stays on your desktop while you work. It strolls about, dances, sulks, naps and changes outfits. When you play a game or unplug the charger, it calms down and leaves the power to you."], "sameAs": ["https://www.instagram.com/kibee.dev/", "https://github.com/heykibee"]}]}</script>
 <style>
 @font-face { font-family: Rubik; src: url(img/rubik.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
 :root { --paper: #fffdf8; --ink: #2a2832; --soft: #625d6c; --line: #e6dfd1; --honey: #ffbf2b; --sky: #1f78d6; --sand: #f5efe2; --out: cubic-bezier(.23, 1, .32, 1); }
@@ -140,6 +140,26 @@ h3 { font-size: 32px; line-height: 1.15; letter-spacing: -.015em; }
 .n3 .loops { grid-template-columns: minmax(0, 1fr) calc((100% - 135px) / 3); margin-top: 30px; }
 .n3 figure:first-child { grid-row: 1 / 3; }
 
+.games { padding: 96px 0 88px; }
+.games > p { text-wrap: pretty; margin-top: 12px; max-width: 62ch; color: var(--soft); }
+.games figure p { font-size: 16px; line-height: 1.45; color: var(--soft); }
+.games .loops { margin-top: 36px; } .games .more { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.games .more figure:first-child { grid-row: auto; }
+.games > .soon { margin-top: 32px; }
+/* The room takes the colour of what it wears */
+.wear { background: var(--c); color: #fff; transition: background-color 500ms ease; }
+.wear .in { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 64px; align-items: center; padding: 88px 0; }
+.wear .play { aspect-ratio: 1; border-radius: 22px; background: var(--c); }
+.wear .play::after { box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .14); }
+.wear h2 + p { margin-top: 14px; max-width: 40ch; font-size: 20px; }
+.bubble { width: fit-content; margin-top: 30px; padding: 10px 16px; border-radius: 16px 16px 16px 5px; background: var(--paper); color: var(--ink); font-size: 20px; font-weight: 500; line-height: 1.35; }
+.faces { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.faces button { aspect-ratio: 1; border-radius: 14px; background: url(img/faces.webp) calc(var(--x) * 100% / 15) 0 / 1600% 100%; box-shadow: 0 0 0 1.5px rgb(255 255 255 / .3); transition: transform 140ms var(--out); }
+.faces button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--c), 0 0 0 6px #fff; }
+.faces button:active { transform: scale(.95); }
+.wear :focus-visible { outline-color: #fff; } .faces button:focus-visible { outline-offset: 7px; }
+.wear .soon { margin-top: 26px; font-size: 16px; }
+
 .give { background: var(--honey); }
 .give .in { padding: 88px 0 96px; }
 .rule { margin-top: 36px; font-size: clamp(26px, 4.4vw, 50px); font-weight: 600; line-height: 1.3; letter-spacing: -.02em; }
@@ -207,6 +227,9 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   .live #your-pc .words { margin-left: 0; }
   .n3 .loops, .n6 .loops { margin-top: 26px; }
   .made { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .games { padding: 64px 0; } .wear .in { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 64px 0; } .wear .in > div { display: contents; }
+  /* It stands right above the buttons, so you see it change */
+  .wear .play { order: 1; width: min(100%, 46svh); margin: 24px auto 0; } .bubble { order: 2; margin: 14px auto 0; } .faces { order: 3; } .wear .soon { order: 4; }
   .scene { max-width: 460px; }
   .ways, .first, .know dl { grid-template-columns: minmax(0, 1fr); gap: 30px; }
   .give .in, .first { padding: 64px 0; }
@@ -221,8 +244,12 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   .live #your-pc figure:first-child { order: -1; }
   .jump { margin: 20px -20px 0; padding: 8px 12px; } .jump::after { inset-inline: 0; }
   .hold span { display: none; }
+  .games .all { display: flex; gap: 14px; margin: 26px -20px 0; padding: 4px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; }
+  .games .all .loops { display: contents; } .games .all figure { flex: 0 0 min(84%, 400px); scroll-snap-align: start; justify-content: flex-start; }
+  .faces { gap: 8px; } .faces button { border-radius: 10px; } .faces button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--c), 0 0 0 4px #fff; }
+  .bar nav a:nth-last-child(-n+2) { display: none; }
 }
-@media (max-width: 480px) { dialog { padding: 24px 20px 20px; } .two { grid-template-columns: 1fr; } .doors .door { flex: 1 1 auto; }  .bar nav a:last-child { display: none; } .bar nav { font-size: 15px; } .bar nav a { padding: 8px; } .bar nav { margin-right: -8px; } }
+@media (max-width: 480px) { dialog { padding: 24px 20px 20px; } .two { grid-template-columns: 1fr; } .doors .door { flex: 1 1 auto; }  .bar nav a:nth-last-child(-n+3) { display: none; } .bar nav { font-size: 15px; } .bar nav a { padding: 8px; } .bar nav { margin-right: -8px; } }
 @media (max-width: 370px) { .bar .me span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .rule { font-size: 21px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } .scene *, .scene *::before { animation: none !important; } .sheet i::before { background: var(--sky); } }
 </style>
@@ -231,7 +258,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
 <a class="skip" href="#features">Skip to what it can do</a>
 <header class="bar in">
   <a class="me" href="#"><img src="img/icon.png" width="32" height="32" alt=""><span>KiBEE</span></a>
-  <nav aria-label="On this page"><a href="#claude-sessions">Claude</a><a href="#features">Features</a><a href="#skills">Skills</a><a href="#asks-first">Permissions</a></nav>
+  <nav aria-label="On this page"><a href="#claude-sessions">Claude</a><a href="#games">Games</a><a href="#outfits">Outfits</a><a href="#features">Features</a><a href="#skills">Skills</a><a href="#asks-first">Permissions</a></nav>
 </header>
 <main>
   <section class="top in">
@@ -267,6 +294,26 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
         <div><div class="scene" aria-hidden="true"><div class="box"><b>Claude, Snack shop</b><span><em>Add a dark mode</em></span></div><img src="img/p-listen-still.webp" data-src="img/p-listen.webp" width="240" height="271" loading="lazy" alt=""><div class="says">On it. I'll tell Claude.</div></div><h4>Give Claude a task by voice</h4><p>Say what you want built. KiBEE puts it into the right session and sends it.</p></div>
         <div><div class="scene" aria-hidden="true"><div class="sheet"><b>Your work</b><i class="no pick">Checkout page</i><i class="no">Login form</i><i class="no">Sensor driver</i></div><img src="img/p-work-still.webp" data-src="img/p-work.webp" width="240" height="271" loading="lazy" alt=""><div class="says">Found it. Shall I go on?</div></div><h4>Pick up old work</h4><p>Say "go on with the checkout page". KiBEE finds the session it belongs to, and asks before it continues.</p></div>
         <div><div class="scene" aria-hidden="true"><div class="done"><b>Claude asks</b><br>Run the tests?</div><img src="img/p-hello-still.webp" data-src="img/p-hello.webp" width="240" height="271" loading="lazy" alt=""><div class="says">Claude needs your yes.</div></div><h4>Hear what Claude is asking</h4><p>KiBEE reads the question to you. It can say no for you, but the yes is always your own click.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="games in" id="games">
+    <h2>Something to play while Claude works</h2>
+    <p>The games run on your desktop with your work still open behind them, and KiBEE tells you when Claude is done. The big ones are an extra download, so KiBEE itself stays light.</p>
+    <div class="all n3"><div class="loops"><figure id="commando"><figcaption>Play Panda Commando</figcaption><button type="button" class="play" aria-label="Pause: Play Panda Commando"><video muted loop playsinline preload="none" width="720" height="540" poster="video/commando.webp" data-src="video/commando.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button><p>Pick one of nine heroes, each with its own power, and fight your way past dragons, giant apes and tanks.</p></figure><figure id="hills"><figcaption>Play Panda Hills</figcaption><button type="button" class="play" aria-label="Pause: Play Panda Hills"><video muted loop playsinline preload="none" width="720" height="540" poster="video/hills.webp" data-src="video/hills.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button><p>Drive from the mountains to the moon. Ease off on steep hills, or you roll over.</p></figure><figure id="guard"><figcaption>Play Defend KiBEE</figcaption><button type="button" class="play" aria-label="Pause: Play Defend KiBEE"><video muted loop playsinline preload="none" width="720" height="540" poster="video/guard.webp" data-src="video/guard.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button><p>You aim, and its lasers never stop.</p></figure></div><div class="loops more"><figure id="heads"><figcaption>Play Head the ball</figcaption><button type="button" class="play" aria-label="Pause: Play Head the ball"><video muted loop playsinline preload="none" width="720" height="540" poster="video/heads.webp" data-src="video/heads.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button><p>It follows your mouse. Don&#x27;t let a ball touch the ground.</p></figure><figure id="run"><figcaption>Play Bamboo run</figcaption><button type="button" class="play" aria-label="Pause: Play Bamboo run"><video muted loop playsinline preload="none" width="720" height="540" poster="video/run.webp" data-src="video/run.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button><p>Jump over the bamboo and the bugs.</p></figure><figure id="retro"><figcaption>Play snake</figcaption><button type="button" class="play" aria-label="Pause: Play snake"><video muted loop playsinline preload="none" width="720" height="540" poster="video/retro.webp" data-src="video/retro.mp4" aria-hidden="true"></video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button><p>Or brick breaker, space bugs, ping pong, bamboo hop and honey tower. These six small ones run in KiBEE&#x27;s own window.</p></figure></div></div>
+    <p class="soon">Coming with the next beta version. Real games, filmed on a made-up desktop.</p>
+  </section>
+
+  <section class="wear" id="outfits" style="--c:#4d2385">
+    <div class="in">
+      <button type="button" class="play" id="stage" aria-label="Pause: Put on your cyberwear"><video muted playsinline preload="none" width="720" height="720" poster="video/w-cyber.webp" data-src="video/w-cyber.mp4" aria-hidden="true"></video><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5v15l12-7.5z"/></svg></button>
+      <div>
+        <h2>16 outfits, and a move for each</h2>
+        <p>Ask for one by name, or say “wear something else” and let it choose.</p>
+        <p class="bubble" id="asked" aria-live="off">Put on your cyberwear</p>
+        <div class="faces" role="group" aria-label="Pick an outfit"><button type="button" data-w="plain" data-say="Wear your neckerchief" style="--x:0;--c:#4b6b53" aria-pressed="false" aria-label="Neckerchief" title="Neckerchief"></button><button type="button" data-w="hoodie" data-say="Put on your hoodie" style="--x:1;--c:#85591f" aria-pressed="false" aria-label="Hoodie" title="Hoodie"></button><button type="button" data-w="headphones" data-say="Put on your headphones" style="--x:2;--c:#96475f" aria-pressed="false" aria-label="Headphones" title="Headphones"></button><button type="button" data-w="both" data-say="Wear your hoodie and headphones" style="--x:3;--c:#6d5190" aria-pressed="false" aria-label="Hoodie and headphones" title="Hoodie and headphones"></button><button type="button" data-w="raincoat" data-say="Put on your raincoat" style="--x:4;--c:#2f6089" aria-pressed="false" aria-label="Raincoat" title="Raincoat"></button><button type="button" data-w="winter" data-say="Put on your winter scarf" style="--x:5;--c:#3b5788" aria-pressed="false" aria-label="Winter scarf and hat" title="Winter scarf and hat"></button><button type="button" data-w="party" data-say="Put on your party hat" style="--x:6;--c:#99405e" aria-pressed="false" aria-label="Party hat" title="Party hat"></button><button type="button" data-w="armour" data-say="Put on your battle armour" style="--x:7;--c:#273b67" aria-pressed="false" aria-label="Battle armour" title="Battle armour"></button><button type="button" data-w="cyber" data-say="Put on your cyberwear" style="--x:8;--c:#4d2385" aria-pressed="true" aria-label="Cyberwear" title="Cyberwear"></button><button type="button" data-w="ninja" data-say="Dress up as a ninja" style="--x:9;--c:#2e4b88" aria-pressed="false" aria-label="Ninja" title="Ninja"></button><button type="button" data-w="pirate" data-say="Dress up as a straw hat pirate" style="--x:10;--c:#19696b" aria-pressed="false" aria-label="Straw hat pirate" title="Straw hat pirate"></button><button type="button" data-w="slayer" data-say="Dress up as a demon hunter" style="--x:11;--c:#6c242f" aria-pressed="false" aria-label="Demon hunter" title="Demon hunter"></button><button type="button" data-w="scout" data-say="Dress up as a wall scout" style="--x:12;--c:#6a522a" aria-pressed="false" aria-label="Wall scout" title="Wall scout"></button><button type="button" data-w="alchemist" data-say="Dress up as an alchemist" style="--x:13;--c:#5d1e26" aria-pressed="false" aria-label="Alchemist" title="Alchemist"></button><button type="button" data-w="mage" data-say="Dress up as an elf mage" style="--x:14;--c:#473b87" aria-pressed="false" aria-label="Elf mage" title="Elf mage"></button><button type="button" data-w="hero" data-say="Dress up as a one-hit hero" style="--x:15;--c:#8f2b24" aria-pressed="false" aria-label="One-hit hero" title="One-hit hero"></button></div>
+        <p class="soon">The costumes come with the next beta version.</p>
       </div>
     </div>
   </section>
@@ -418,6 +465,20 @@ const look = new IntersectionObserver((list) => { for (const { target: t, isInte
 for (const b of plays) b.onclick = () => { b.stopped = !b.stopped; set(b); };
 $("hold").onclick = () => { still = !still; everything(); };
 everything(); for (const x of [...plays, ...scenes]) look.observe(x);
+
+// The stage: one outfit after another, until somebody picks one.
+const stage = $("stage"), him = stage.firstElementChild, faces = [...document.querySelectorAll(".faces button")];
+let wears = faces.findIndex((f) => f.ariaPressed === "true"), chosen = false;
+function wear(n) {
+  wears = n; const f = faces[n], { w, say } = f.dataset;
+  faces.forEach((x) => x.setAttribute("aria-pressed", x === f));
+  $("asked").textContent = say; $("outfits").style.setProperty("--c", f.style.getPropertyValue("--c"));
+  him.poster = `video/w-${w}.webp`; him.dataset.src = `video/w-${w}.mp4`;
+  stage.setAttribute("aria-label", "Pause: " + say);
+  him.removeAttribute("src"); him.load(); set(stage);
+}
+him.onended = () => { if (chosen) him.play().catch(() => {}); else wear((wears + 1) % faces.length); };
+faces.forEach((f, n) => f.onclick = () => { chosen = true; if (!calm.matches) stage.stopped = false; wear(n); });
 
 // The bar says which topic you are in.
 const links = [...document.querySelectorAll(".jump a")], row = document.querySelector(".jump div");
