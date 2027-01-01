@@ -3,126 +3,305 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KiBEE, a panda that works your PC</title>
-<meta name="description" content="KiBEE lives on your Windows desktop. Say what you need, and it does it on your PC.">
-<meta property="og:title" content="KiBEE, a panda that works your PC">
+<title>KiBEE, a panda voice assistant for your Windows PC</title>
+<meta name="description" content="KiBEE is a fluffy panda that lives on your Windows 11 desktop. Say what you need by voice, and it does it: apps, reminders, files, meetings and coding sessions.">
+<link rel="canonical" href="https://heykibee.github.io/">
+<meta name="theme-color" content="#fffdf8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KiBEE">
+<meta property="og:url" content="https://heykibee.github.io/">
+<meta property="og:title" content="KiBEE, a panda voice assistant for your Windows PC">
 <meta property="og:description" content="Say what you need, and KiBEE does it on your PC.">
 <meta property="og:image" content="https://heykibee.github.io/img/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KiBEE, a fluffy panda in a blue hoodie, cheering beside the words: Say it. KiBEE does it on your PC.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png">
+<link rel="preload" href="img/rubik.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://heykibee.github.io/#site", "url": "https://heykibee.github.io/", "name": "KiBEE", "inLanguage": "en"}, {"@type": "SoftwareApplication", "@id": "https://heykibee.github.io/#app", "name": "KiBEE", "url": "https://heykibee.github.io/", "image": "https://heykibee.github.io/img/card.png", "description": "KiBEE is a fluffy panda that lives on your Windows 11 desktop. Say what you need by voice, and it does it: apps, reminders, files, meetings and coding sessions.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows 11", "featureList": ["Files you feed it: Drop a PDF, a Word file or a photo of a letter on it. It keeps the main points, numbers and dates, answers from them later, and can fill in a form with them.", "Your coding work: It knows your sessions in Claude, Codex and Antigravity: which one is waiting for you, and what each one is doing. Draw a box around an error and it explains it.", "Calls and videos: Live captions for anything your PC plays. In a meeting it takes notes, then writes a short summary with the to-dos when it ends.", "Your PC: Open apps, arrange windows, change the volume, find and edit files. It writes your WhatsApp messages and waits for your yes. For anything else, it can click through the app the way you would.", "Your day: Reminders, timers, a to-do list, habits and your Google Calendar. Say good morning and it tells you what's ahead.", "Your workbench: Screw holes, resistors, track widths and ESP32 pins come from tables and formulas, not from an AI. It knows the shortcuts in KiCad, EasyEDA and Fusion, and finds parts in the shops you choose.", "Talking: Say its name, or click the grass under its feet. Have a live call online, or chat offline with nothing leaving your PC. You can practise spoken English too, up to a full mock IELTS Speaking test.", "Company: It dances, sulks, naps and changes outfits. When you play a game or unplug the charger, it calms down and leaves the power to you."], "sameAs": ["https://www.instagram.com/kibee.dev/", "https://github.com/heykibee"]}]}</script>
 <style>
 @font-face { font-family: Rubik; src: url(img/rubik.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
 :root { --paper: #fffdf8; --ink: #2a2832; --soft: #625d6c; --line: #e6dfd1; --honey: #ffbf2b; --sky: #1f78d6; --sand: #f5efe2; --out: cubic-bezier(.23, 1, .32, 1); }
 * { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; accent-color: var(--sky); }
 body { background: var(--paper); color: var(--ink); font: 400 17px/1.55 Rubik, "Segoe UI", sans-serif; }
-button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
-a { color: inherit; text-underline-offset: 3px; }
-:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
-main, footer { width: min(1080px, 100% - 40px); margin-inline: auto; }
+::selection { background: var(--honey); color: var(--ink); }
+button, select { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+:focus-visible { outline: 2.5px solid var(--sky); outline-offset: 3px; }
+h1, h2, h3 { font-weight: 600; text-wrap: balance; }
+.in { width: min(1180px, 100% - 40px); margin-inline: auto; }
+.skip { position: absolute; left: 20px; top: -60px; z-index: 5; padding: 10px 16px; border-radius: 12px; background: var(--ink); color: var(--paper); }
+.skip:focus { top: 12px; }
 
-.top { display: grid; grid-template-columns: 1.05fr 1fr; gap: 24px 56px; align-items: center; min-height: min(760px, 100svh); padding: 40px 0; }
-h1 { font-size: clamp(42px, 6vw, 72px); line-height: 1.02; font-weight: 600; letter-spacing: -.025em; text-wrap: balance; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; }
+.bar .me { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; text-decoration: none; }
+.bar nav { display: flex; gap: 4px; margin-right: -12px; font-size: 16px; }
+.bar nav a { padding: 8px 12px; border-radius: 10px; text-decoration: none; }
+
+
+.top { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 24px 56px; align-items: center; min-height: min(660px, 100svh - 76px); padding: 12px 0 48px; }
+h1 { font-size: clamp(42px, 6vw, 72px); line-height: 1.02; letter-spacing: -.025em; }
 .lead { margin-top: 20px; max-width: 34ch; font-size: 20px; color: var(--soft); }
 .name { margin-top: 14px; font-size: 16px; color: var(--soft); }
 .name b { font-weight: 700; color: var(--ink); }
-.get { margin-top: 32px; max-width: 500px; }
-.get .soon { margin: 0; color: var(--ink); font-weight: 600; font-size: 24px; }
-.say button:active { transform: scale(.97); }
-.get p { margin-top: 12px; font-size: 15px; color: var(--soft); }
+.get { margin-top: 28px; max-width: 500px; }
+.get .soon { font-weight: 600; font-size: 24px; }
+.get p + p { margin-top: 8px; font-size: 16px; color: var(--soft); }
 
 .stage { display: grid; justify-items: center; }
-.reply { position: relative; display: grid; place-items: center; width: min(360px, 100%); min-height: 92px; padding: 14px 22px; border-radius: 24px; background: #fff; box-shadow: 0 0 0 1.5px var(--line); text-align: center; line-height: 1.4; text-wrap: balance; }
+.reply { position: relative; display: grid; place-items: center; width: min(380px, 100%); min-height: 92px; padding: 14px 22px; border-radius: 24px; background: #fff; box-shadow: 0 0 0 1.5px var(--line); text-align: center; line-height: 1.4; text-wrap: balance; }
 .reply::after { content: ""; position: absolute; bottom: -8.5px; left: 50%; width: 15px; height: 15px; margin-left: -7px; background: #fff; border: solid var(--line); border-width: 0 1.5px 1.5px 0; border-radius: 0 0 4px; transform: rotate(45deg); }
-.stage img { display: block; width: 340px; max-width: 86%; height: auto; margin-top: 4px; }
-.say { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
-.say button { padding: 9px 15px; border-radius: 12px; background: var(--sand); font-size: 15px; transition: transform 140ms var(--out); }
+.stage img { display: block; width: auto; max-width: 100%; height: 400px; margin-top: 4px; }
+
+.stage .say { justify-content: center; margin-top: 16px; }
+.say { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.say button { position: relative; overflow: hidden; isolation: isolate; padding: 10px 16px; border-radius: 16px 16px 16px 5px; background: var(--sand); font-size: 16px; line-height: 1.35; text-align: left; transition: transform 140ms var(--out); }
+.say button:active { transform: scale(.97); }
 .say button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+/* How far the recording is */
+.say button::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #54505f; opacity: 0; transform: scaleX(var(--at, 0)); transform-origin: 0 50%; }
+.say button[aria-pressed="true"]::before { opacity: 1; transition: transform 260ms linear; }
 
-.more { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px 56px; padding: 56px 0 72px; border-top: 1.5px solid var(--line); }
-h2 { font-size: 28px; line-height: 1.2; font-weight: 600; letter-spacing: -.012em; margin-bottom: 18px; }
-.more ul { padding: 0; list-style: none; }
-.more li { padding: 9px 0; max-width: 52ch; }
-.more li b { font-weight: 600; }
-.more dt { font-weight: 600; }
-.more dd { margin-bottom: 16px; max-width: 50ch; color: var(--soft); }
-footer { padding: 22px 0 40px; border-top: 1.5px solid var(--line); font-size: 15px; color: var(--soft); }
+.live { padding: 72px 0 40px; border-top: 1.5px solid var(--line); }
+.live > p { margin-top: 12px; max-width: 62ch; color: var(--soft); }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: 0 52px; margin-top: 12px; }
+.asks { grid-column: 1; grid-row: 1; }
+.screen { grid-column: 2; grid-row: 1; }
+.view { position: sticky; top: max(16px, 50svh - 300px); margin: 40px 0; overflow: hidden; border-radius: 16px; background: #4f9468; box-shadow: 0 14px 34px rgb(50 44 20 / .17); aspect-ratio: 1000 / 824; max-height: calc(100svh - 32px); }
+.view video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.keys { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 8px; }
+.keys button { display: flex; align-items: center; gap: 8px; min-width: 44px; height: 44px; padding: 0 12px; border-radius: 12px; background: var(--paper); font-size: 15px; font-weight: 500; transition: transform 140ms var(--out); }
+.keys button:active { transform: scale(.97); }
+.keys svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.keys [data-on="true"] .off, .keys [data-on="false"] .on { display: none; }
+h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.08; letter-spacing: -.02em; }
+.ask { padding: 44px 0; }
+.ask + .ask { border-top: 1.5px solid var(--line); }
+h3 { font-size: 27px; line-height: 1.2; letter-spacing: -.012em; }
+.ask > p { margin-top: 12px; max-width: 52ch; }
 
-@media (max-width: 860px) {
-  .top, .more { grid-template-columns: minmax(0, 1fr); }
-  .top { padding-top: 32px; min-height: 0; }
-  .stage img { width: 270px; }
+.give { background: var(--honey); }
+.give .in { padding: 88px 0 96px; }
+.rule { margin-top: 36px; font-size: clamp(26px, 4.4vw, 50px); font-weight: 600; line-height: 1.3; letter-spacing: -.02em; }
+.rule select { appearance: none; max-width: 100%; padding: 0 1.15em .04em .32em; margin-left: -.1em; border-radius: .28em; background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%232a2832' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E") no-repeat right .38em center / .38em; font-weight: inherit; letter-spacing: inherit; field-sizing: content; }
+.rule option { font-size: 17px; font-weight: 400; letter-spacing: 0; }
+.told { margin-top: 18px; font-size: 20px; }
+.ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 64px; }
+.ways h3 { font-size: 21px; }
+.ways p { margin-top: 8px; }
+
+.first { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; padding: 88px 0; }
+.first h2 { font-size: clamp(30px, 3.4vw, 40px); }
+.first h3, .know dt { font-size: 19px; font-weight: 600; letter-spacing: 0; }
+.first ul { margin-top: 10px; padding: 0; list-style: none; }
+.first li { padding: 9px 0; border-bottom: 1.5px solid var(--line); }
+.first li:last-child { border: 0; }
+
+.know { padding: 64px 0 88px; border-top: 1.5px solid var(--line); }
+.know h2 { font-size: clamp(30px, 3.4vw, 40px); }
+.know dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 56px; margin-top: 30px; }
+.know dd { margin: 6px 0 0; max-width: 52ch; color: var(--soft); }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 24px 0 44px; border-top: 1.5px solid var(--line); font-size: 16px; color: var(--soft); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (hover: hover) and (pointer: fine) {
+  .bar nav a:hover, .say button:hover { background: #ece3cf; }
+  .say button[aria-pressed="true"]:hover { background: var(--ink); }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (max-width: 860px) {
+  .top { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 20px 0 48px; }
+  .stage img { height: 300px; }
+  .live { padding: 56px 0 24px; }
+  .pair { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
+  /* On a phone the screen stays on top and the words pass under it. */
+  .screen { display: contents; }
+  .view { grid-column: 1; grid-row: 1; top: 0; z-index: 2; margin: 0 -20px; border-radius: 0; max-height: 46svh; width: calc(100% + 40px); }
+  .keys { left: 8px; bottom: 8px; }
+  .keys span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .keys button { justify-content: center; }
+  .asks { grid-row: 2; }
+  .ask { padding: 36px 0; scroll-margin-top: 47svh; }
+  .ways, .first, .know dl { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .give .in, .first { padding: 64px 0; }
+  .ways { margin-top: 48px; }
+  footer { padding-bottom: 32px; }
+}
+@media (max-width: 480px) { .bar nav { font-size: 15px; } .bar nav a { padding: 8px; } .bar nav { margin-right: -8px; } }
+@media (max-width: 370px) { .bar .me span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .rule { font-size: 21px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
 <body>
+<a class="skip" href="#features">Skip to what it can do</a>
+<header class="bar in">
+  <a class="me" href="#"><img src="img/icon.png" width="32" height="32" alt=""><span>KiBEE</span></a>
+  <nav aria-label="On this page"><a href="#features">Features</a><a href="#skills">Skills</a><a href="#asks-first">Permissions</a></nav>
+</header>
 <main>
-  <section class="top">
+  <section class="top in">
     <div>
       <h1>Say it. KiBEE does it on your PC.</h1>
       <p class="lead">A panda that lives on your Windows desktop, listens for its name and gets things done.</p>
       <p class="name"><b>K</b>eeps <b>I</b>deas and <b>B</b>uilds <b>E</b>ffortlessly <b>E</b>volving</p>
       <div class="get">
         <p class="soon">In beta, coming soon</p>
-        <p>KiBEE is still being tested, so it isn't out for everyone yet.</p>
+        <p>KiBEE is still being tested, so it isn't out for everyone yet. <a href="https://www.instagram.com/kibee.dev/">Follow kibee.dev on Instagram</a> for the next update.</p>
       </div>
     </div>
     <div class="stage">
-      <p class="reply" id="reply" aria-live="polite">Hi, I'm KiBEE. Pick something to say to me.</p>
-      <img id="him" src="img/hello.webp" width="340" height="384" alt="KiBEE, a fluffy panda in a blue hoodie, standing on a patch of grass">
-      <div class="say" id="say" role="group" aria-label="Things to say to KiBEE"></div>
+      <p class="reply">Say one of these, and watch me really do it.</p>
+      <img id="him" src="img/hello-still.webp" width="442" height="499" fetchpriority="high" alt="KiBEE, a fluffy panda in a blue hoodie, standing on a patch of grass">
+      <div class="say"><button type="button" aria-pressed="false" data-clip="who">Who needs me in my sessions?</button><button type="button" aria-pressed="false" data-clip="feed">When is my practical exam?</button><button type="button" aria-pressed="false" data-clip="notes">Take meeting notes</button><button type="button" aria-pressed="false" data-clip="dance">When I open Calculator, do a dance</button></div>
     </div>
   </section>
 
-  <section class="more">
-    <div>
-      <h2>What you can ask for</h2>
-      <ul>
-        <li><b>Your PC.</b> Open apps and folders, change the volume, find and edit files.</li>
-        <li><b>Your day.</b> Reminders, a to-do list, and routines like "when I open Calculator, do a dance".</li>
-        <li><b>Meetings and videos.</b> Live captions for anything your PC plays, and written notes when a meeting ends.</li>
-        <li><b>Your screen.</b> Draw a box around something and ask about it. A tiny KiBEE can follow your pointer, make a rough message polite and help fill in forms.</li>
-        <li><b>Your coding work.</b> Find your Claude, Codex or Antigravity sessions and carry on with them by voice. Ask who needs you.</li>
-        <li><b>Your boards.</b> Run KiCad's own check, or ask what hole an M5 screw needs.</li>
-        <li><b>Company.</b> It dances, sulks, naps and changes outfits.</li>
-      </ul>
-    </div>
-    <div>
-      <h2>Good to know</h2>
-      <dl>
-        <dt>Made for Windows 11</dt>
-        <dd>It needs about 1 GB of space. It's still being tested, so some things go wrong.</dd>
-        <dt>Bring your own AI key</dt>
-        <dd>Gemini is free to start. ChatGPT, Grok, NVIDIA and others work too. The key is kept on your PC.</dd>
-        <dt>What leaves your PC</dt>
-        <dd>What you ask, and what KiBEE needs to answer it, goes to the AI company you pick. Your voice is turned into words on your PC, except in live calls with Gemini.</dd>
-      </dl>
+  <section class="live in" id="features">
+    <h2>Watch it work</h2>
+    <p>These are recordings of KiBEE on a real PC. Press a request to play it. Long waits are sped up, the voices were added afterwards, and the files, sessions and meeting were made for filming.</p>
+    <div class="pair">
+      <div class="screen"><div class="view">
+        <video id="film" muted playsinline preload="none" poster="video/feed.webp" width="1000" height="824" aria-label="Recording of KiBEE"></video>
+        <div class="keys">
+          <button type="button" id="run" data-on="false" aria-label="Play"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+          <button type="button" id="loud" data-on="false"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><span>Turn sound on</span></button>
+        </div>
+      </div></div>
+      <div class="asks">
+        <article class="ask">
+          <h3>Files you feed it</h3>
+          <p>Drop a PDF, a Word file or a photo of a letter on it. It keeps the main points, numbers and dates, answers from them later, and can fill in a form with them.</p>
+          <div class="say"><button type="button" aria-pressed="false" data-clip="feed">When is my practical exam?</button><button type="button" aria-pressed="false" data-clip="form">Fill in a form</button><button type="button" aria-pressed="false" data-clip="doc">Make a Google Doc for my robot demo checklist</button></div>
+        </article>
+        <article class="ask">
+          <h3>Your coding work</h3>
+          <p>It knows your sessions in Claude, Codex and Antigravity: which one is waiting for you, and what each one is doing. Draw a box around an error and it explains it.</p>
+          <div class="say"><button type="button" aria-pressed="false" data-clip="who">Who needs me in my sessions?</button><button type="button" aria-pressed="false" data-clip="scan">Draw a box around an error</button><button type="button" aria-pressed="false" data-clip="snack">What is going on in Snack shop?</button><button type="button" aria-pressed="false" data-clip="claude">Let me talk to Claude in Snack shop</button></div>
+        </article>
+        <article class="ask">
+          <h3>Calls and videos</h3>
+          <p>Live captions for anything your PC plays. In a meeting it takes notes, then writes a short summary with the to-dos when it ends.</p>
+          <div class="say"><button type="button" aria-pressed="false" data-clip="notes">Take meeting notes</button><button type="button" aria-pressed="false" data-clip="caps">Please turn on live captions</button></div>
+        </article>
+        <article class="ask">
+          <h3>Your PC</h3>
+          <p>Open apps, arrange windows, change the volume, find and edit files. It writes your WhatsApp messages and waits for your yes. For anything else, it can click through the app the way you would.</p>
+          <div class="say"><button type="button" aria-pressed="false" data-clip="wa">WhatsApp me that the robot demo is on Monday at ten</button><button type="button" aria-pressed="false" data-clip="small">Make this smaller</button><button type="button" aria-pressed="false" data-clip="polite">Make a rough message polite</button></div>
+        </article>
+        <article class="ask">
+          <h3>Your day</h3>
+          <p>Reminders, timers, a to-do list, habits and your Google Calendar. Say good morning and it tells you what&#x27;s ahead.</p>
+          <div class="say"><button type="button" aria-pressed="false" data-clip="remind">Remind me in one minute to drink water</button><button type="button" aria-pressed="false" data-clip="cal">Add robot demo to my calendar on Monday at ten</button><button type="button" aria-pressed="false" data-clip="todo">Add clean the desk to my to-do list</button><button type="button" aria-pressed="false" data-clip="focus">Start a focus session</button></div>
+        </article>
+        <article class="ask">
+          <h3>Your workbench</h3>
+          <p>Screw holes, resistors, track widths and ESP32 pins come from tables and formulas, not from an AI. It knows the shortcuts in KiCad, EasyEDA and Fusion, and finds parts in the shops you choose.</p>
+          <div class="say"><button type="button" aria-pressed="false" data-clip="m5">What size hole do I need for an M5 screw?</button><button type="button" aria-pressed="false" data-clip="kicad">Check my board</button><button type="button" aria-pressed="false" data-clip="esp">Find an ESP32 board in the shops</button></div>
+        </article>
+        <article class="ask">
+          <h3>Talking</h3>
+          <p>Say its name, or click the grass under its feet. Have a live call online, or chat offline with nothing leaving your PC. You can practise spoken English too, up to a full mock IELTS Speaking test.</p>
+          <div class="say"><button type="button" aria-pressed="false" data-clip="live">What do you like more, bamboo or bugs?</button><button type="button" aria-pressed="false" data-clip="english">Let&#x27;s practise English</button></div>
+        </article>
+        <article class="ask">
+          <h3>Company</h3>
+          <p>It dances, sulks, naps and changes outfits. When you play a game or unplug the charger, it calms down and leaves the power to you.</p>
+          <div class="say"><button type="button" aria-pressed="false" data-clip="dance">When I open Calculator, do a dance</button><button type="button" aria-pressed="false" data-clip="throw">Throw it</button><button type="button" aria-pressed="false" data-clip="wear">Dress it up</button></div>
+        </article>
+      </div>
     </div>
   </section>
+
+  <section class="give" id="skills">
+    <div class="in">
+      <h2>Skills you can give it</h2>
+      <p class="rule"><select id="when" aria-label="When it starts"><option>When I open Blender</option><option>When I plug in the charger</option><option>When I come back</option><option>When I say good morning</option><option>Every weekday at 9</option></select>, <select id="do" aria-label="What KiBEE does"><option>play some music</option><option>start a focus session</option><option>open Spotify</option></select>.</p>
+      <p class="told" id="told" aria-live="polite"></p>
+      <div class="ways">
+        <div><h3>Skills you gave Claude</h3><p>KiBEE reads the skills already in your Claude folder and follows them with its own tools. It never runs the programs inside them.</p></div>
+        <div><h3>Things about you</h3><p>Tell it something once and it remembers. When your pointer rests on a name or email box, it offers to fill it in.</p></div>
+        <div><h3>A voice for your other AIs</h3><p>Claude, Codex and other agents on your PC can ask KiBEE to speak up when work is done, or to ask you a question.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="first in" id="asks-first">
+    <h2>It asks before the risky things</h2>
+    <div>
+      <h3>Waits for your yes</h3>
+      <ul><li>Sending a WhatsApp message or an email</li><li>Deleting a file or replacing what's in it</li><li>Pressing Send, Post or Buy in an app</li><li>Uploading to your Google Drive</li><li>Running a Python script</li><li>Shutting down the PC</li></ul>
+    </div>
+    <div>
+      <h3>Stays out of</h3>
+      <ul><li>Claude's permission questions</li><li>Banking and payment pages</li><li>Password managers</li><li>Windows Security and the Registry Editor</li></ul>
+    </div>
+  </section>
+
+  <section class="know in">
+    <h2>Good to know</h2>
+    <dl>
+      <div><dt>Made for Windows 11</dt><dd>It needs about 1 GB of space. It's still being tested, so some things go wrong.</dd></div>
+      <div><dt>Bring your own AI key</dt><dd>Gemini is free to start. ChatGPT, Grok, NVIDIA and others work too. The key is kept on your PC.</dd></div>
+      <div><dt>What leaves your PC</dt><dd>What you ask, and what KiBEE needs to answer it, goes to the AI company you pick. Your voice is turned into words on your PC, except in live calls with Gemini.</dd></div>
+      <div><dt>Offline chat</dt><dd>Talk for as long as you like with no internet. It knows less, and uses about 2 GB of graphics memory during the call.</dd></div>
+    </dl>
+  </section>
 </main>
-<footer>KiBEE for Windows, in beta</footer>
+<footer class="in"><span>KiBEE for Windows, in beta</span><a href="https://www.instagram.com/kibee.dev/">Instagram</a></footer>
 <script>
-const LINES = [
-  ["Remind me tomorrow at 5 to call the bank", "Got it. I'll remind you tomorrow at 5:00 PM: call the bank.", "cheer"],
-  ["Turn on captions", "Captions are on. I write down whatever this PC plays.", "listen"],
-  ["Take meeting notes", "I'm taking notes now: what the PC plays, and you. It's fair to tell the others.", "work"],
-  ["When I open Calculator, do a dance", "Got it. When you open Calculator, I'll do a dance.", "dance"],
-];
-const $ = (id) => document.getElementById(id), him = $("him"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-if (still) him.src = "img/still.webp";
-let back;
-for (const [ask, answer, move] of LINES) {
-  const b = document.createElement("button");
-  b.type = "button"; b.textContent = ask; b.setAttribute("aria-pressed", "false");
-  b.onclick = () => {
-    for (const o of $("say").children) o.setAttribute("aria-pressed", String(o === b));
-    $("reply").textContent = answer;
-    if (still) return;
-    clearTimeout(back); him.src = `img/${move}.webp`;
-    back = setTimeout(() => { him.src = "img/idle.webp"; }, 7000);
-  };
-  $("say").append(b);
+const $ = (id) => document.getElementById(id), calm = matchMedia("(prefers-reduced-motion: reduce)");
+const film = $("film"), all = [...document.querySelectorAll(".say button")], parts = [...document.querySelectorAll(".ask")], mine = (part) => [...part.querySelectorAll("button")];
+let part = parts[0], now = "", halted = calm.matches, near = false, held = 0;
+
+const go = () => { if (!halted && near) film.play().catch(() => {}); };
+/** Shows one real recording. Nothing is fetched before it is wanted. */
+function show(button) {
+  part = button.closest(".ask");
+  for (const b of all) { b.setAttribute("aria-pressed", String(b === button)); b.style.setProperty("--at", 0); }
+  if (now !== button.dataset.clip) {
+    now = button.dataset.clip;
+    film.poster = `video/${now}.webp`; film.src = `video/${now}.mp4`; film.setAttribute("aria-label", `Recording of KiBEE: ${button.textContent}`);
+  } else film.currentTime = 0;
+  go();
 }
-if (!still) addEventListener("load", () => { for (const m of ["idle", "cheer", "listen", "work", "dance"]) new Image().src = `img/${m}.webp`; });
+const playing = () => all.find((b) => b.getAttribute("aria-pressed") === "true");
+
+for (const b of all) b.onclick = () => {
+  const real = b.closest(".ask") ? b : all.find((o) => o !== b && o.dataset.clip === b.dataset.clip && o.closest(".ask"));
+  halted = false; held = Date.now() + 1500; near = true; show(real);
+  if (real !== b) real.closest(".ask").scrollIntoView({ block: innerWidth > 860 ? "center" : "start" });
+};
+
+// The part in the middle of the screen plays. Scrolling past quickly changes nothing.
+let wait;
+const middle = new IntersectionObserver((list) => {
+  const seen = list.find((x) => x.isIntersecting)?.target;
+  if (!seen) return;
+  clearTimeout(wait);
+  wait = setTimeout(() => { if (seen !== part && Date.now() > held) show(mine(seen)[0]); }, 220);
+}, { rootMargin: innerWidth > 860 ? "-45% 0px -54% 0px" : "-62% 0px -37% 0px" });
+parts.forEach((p) => middle.observe(p));
+new IntersectionObserver(([x]) => {
+  near = x.isIntersecting;
+  if (!near) film.pause(); else if (!now) show(mine(part)[0]); else go();
+}, { threshold: .35 }).observe(film);
+
+// One after the other through the part he is on, then round again.
+film.onended = () => { const list = mine(part), at = list.indexOf(playing()); show(list[(at + 1) % list.length]); };
+film.ontimeupdate = () => { if (film.duration) playing()?.style.setProperty("--at", film.currentTime / film.duration); };
+film.onplay = film.onpause = () => { const on = !film.paused; $("run").dataset.on = on; $("run").setAttribute("aria-label", on ? "Pause" : "Play"); };
+$("run").onclick = () => { halted = !film.paused; if (halted) film.pause(); else { near = true; if (!now) show(mine(part)[0]); else go(); } };
+$("loud").onclick = () => { film.muted = !film.muted; $("loud").dataset.on = !film.muted; $("loud").lastElementChild.textContent = film.muted ? "Turn sound on" : "Turn sound off"; };
+
+const rule = () => {
+  const w = $("when").value, start = w.replace(/^When I say good morning$/, 'When you say "good morning"').replace(/^When I /, "When you ").replace(/at 9$/, "at 9:00 AM");
+  $("told").textContent = `KiBEE: Got it. ${start}, I'll ${$("do").value}.`;
+};
+$("when").onchange = $("do").onchange = rule; rule();
+
+if (!calm.matches) addEventListener("load", () => { const next = new Image(); next.onload = () => { $("him").src = next.src; }; next.src = "img/hello.webp"; });
 </script>
 </body>
 </html>
