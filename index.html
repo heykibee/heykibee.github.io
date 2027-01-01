@@ -321,10 +321,13 @@ let still = calm.matches;
 /** A video runs only while it is on screen and nobody stopped it. */
 function set(b) {
   const v = b.firstElementChild, run = b.seen && !b.stopped;
-  if (run && !v.src) v.src = v.dataset.src;
-  if (run) v.play().catch(() => {}); else v.pause();
   b.classList.toggle("off", b.stopped);
   b.setAttribute("aria-label", b.getAttribute("aria-label").replace(/^[A-Z][a-z]+/, b.stopped ? "Play" : "Pause"));
+  clearTimeout(b.wait);
+  if (run && !v.src) { b.wait = setTimeout(() => { v.src = v.dataset.src; v.play().catch(() => {}); }, 160); return; }
+  if (run) v.play().catch(() => {}); else v.pause();
+  // Scrolled past before it was ready: let the next one have the connection.
+  if (!b.seen && v.src && v.readyState < 3) { v.removeAttribute("src"); v.load(); }
 }
 function everything() {
   for (const b of plays) { b.stopped = still; set(b); }
